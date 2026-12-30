@@ -1,0 +1,1016 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Besaid Lagoon & Kilika Sandstone (Light) — Sunlit Spira limestone-ivory, Ocean Cerulean headers, deep Spira Teal progress, rich Pyrefly Ochre accents */
+  :root {
+    --bg-canvas: #f3f8fb;
+    --bg-window-top: #ffffff;
+    --bg-window-bottom: #eef5f9;
+    --bg-header-top: #0c4a6e;
+    --bg-header-bottom: #082f49;
+    --bg-panel: #ffffff;
+    --bg-panel-muted: #e6f0f5;
+    --bg-hover: #d7e7f0;
+    --bg-input: #ffffff;
+    --border-outer: #0c4a6e;
+    --border-inner: #52738a;
+    --border-subtle: #a8c4d4;
+    --border-input: #335c75;
+    --ink-primary: #0b1929;
+    --ink-secondary: #1e3a52;
+    --ink-muted: #3d566b;
+    --ink-on-header: #f0f9ff;
+    --accent-aqua: #115e59;
+    --accent-aqua-bright: #0f766e;
+    --accent-pyrefly: #92400e;
+    --accent-ponr: #9f1239;
+    --accent-cerulean: #0c4a6e;
+    --act-1: #115e59;
+    --act-1-bg: #ccfbf1;
+    --act-2: #0c4a6e;
+    --act-2-bg: #e0f2fe;
+    --act-3: #92400e;
+    --act-3-bg: #fef3c7;
+    --focus-ring: #0c4a6e;
+    --window-shadow: 0 10px 26px -10px rgba(12, 74, 110, 0.2);
+  }
+
+  /* Zanarkand Pyrefly Night (Dark, default) — Deep Farplane abyssal indigo-teal, translucent Spira Sphere-Grid ocean panels, luminous Besaid Aqua & Pyrefly Gold */
+  .dark {
+    --bg-canvas: #04101d;
+    --bg-window-top: #0b243b;
+    --bg-window-bottom: #061425;
+    --bg-header-top: #0e3454;
+    --bg-header-bottom: #071d33;
+    --bg-panel: #081c30;
+    --bg-panel-muted: #051322;
+    --bg-hover: #10324f;
+    --bg-input: #030c17;
+    --border-outer: #38bdf8;
+    --border-inner: #bae6fd;
+    --border-subtle: rgba(56, 189, 248, 0.34);
+    --border-input: rgba(56, 189, 248, 0.65);
+    --ink-primary: #f0f9ff;
+    --ink-secondary: #bae6fd;
+    --ink-muted: #7dd3fc;
+    --ink-on-header: #f0f9ff;
+    --accent-aqua: #22d3ee;
+    --accent-aqua-bright: #38bdf8;
+    --accent-pyrefly: #fbbf24;
+    --accent-ponr: #fda4af;
+    --accent-cerulean: #38bdf8;
+    --act-1: #5eead4;
+    --act-1-bg: rgba(17, 94, 89, 0.72);
+    --act-2: #7dd3fc;
+    --act-2-bg: rgba(12, 74, 110, 0.84);
+    --act-3: #fde68a;
+    --act-3-bg: rgba(146, 64, 14, 0.82);
+    --focus-ring: #22d3ee;
+    --window-shadow: 0 18px 44px -14px rgba(2, 8, 18, 0.94);
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(12, 74, 110, 0.08), transparent 44%),
+      radial-gradient(circle at 88% 8%, rgba(15, 118, 110, 0.09), transparent 38%),
+      radial-gradient(circle at 52% 96%, rgba(146, 64, 14, 0.06), transparent 42%);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 14% 0%, rgba(34, 211, 238, 0.16), transparent 46%),
+      radial-gradient(circle at 86% 6%, rgba(251, 191, 36, 0.12), transparent 34%),
+      radial-gradient(circle at 50% 100%, rgba(14, 52, 84, 0.42), transparent 56%);
+  }
+
+  body.ff10-scroll-locked {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Cinzel', 'Inter', system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  code,
+  kbd,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Spira Sphere-Grid Ocean Window (Dark) / Besaid Lagoon Card (Light) */
+  .ff10-window {
+    background: linear-gradient(155deg, var(--bg-window-top) 0%, var(--bg-window-bottom) 100%);
+    border: 2px solid var(--border-outer);
+    box-shadow:
+      inset 0 0 0 1px var(--border-inner),
+      var(--window-shadow);
+    border-radius: 0.55rem;
+    color: var(--ink-primary);
+  }
+
+  .dark .ff10-window {
+    box-shadow:
+      inset 0 0 0 1px rgba(186, 230, 253, 0.48),
+      var(--window-shadow);
+  }
+
+  .ff10-window-header {
+    background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
+    color: var(--ink-on-header);
+    border-bottom: 2px solid #22d3ee;
+    border-top-left-radius: 0.4rem;
+    border-top-right-radius: 0.4rem;
+  }
+
+  .ff10-header {
+    background: linear-gradient(180deg, #0e3454 0%, #061829 100%);
+    color: #f0f9ff;
+    border-bottom: 2px solid #22d3ee;
+    box-shadow: 0 6px 24px -8px rgba(2, 8, 18, 0.88);
+  }
+
+  .ff10-header :focus-visible,
+  .ff10-window-header :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+
+  .ff10-panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff10-panel-muted {
+    background-color: var(--bg-panel-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff10-divider {
+    border-color: var(--border-subtle);
+  }
+
+  /* Buttons — guaranteed >= 3:1 non-text border contrast via var(--border-input) */
+  .ff10-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-panel);
+    color: var(--ink-primary);
+    transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    cursor: pointer;
+  }
+
+  .ff10-btn:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    border-color: var(--border-outer);
+  }
+
+  .ff10-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Primary CTA — Deep Spira Teal (Light: >= 5.38:1) / Luminous Besaid Aqua (Dark: >= 10:1) */
+  .ff10-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    background: linear-gradient(180deg, #0f766e 0%, #115e59 100%);
+    border: 1px solid #134e4a;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ff10-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #115e59 0%, #134e4a 100%);
+    border-color: #042f2e;
+  }
+
+  .dark .ff10-btn-primary {
+    background: linear-gradient(180deg, #38bdf8 0%, #22d3ee 100%);
+    border: 1px solid #bae6fd;
+    color: #04101d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .dark .ff10-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+    border-color: #f0f9ff;
+    color: #020912;
+  }
+
+  .ff10-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Secondary / Active Filter CTA — Ocean Cerulean */
+  .ff10-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    background: linear-gradient(180deg, #0c4a6e 0%, #082f49 100%);
+    border: 1px solid #38bdf8;
+    color: #f0f9ff;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ff10-btn-secondary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #0369a1 0%, #0c4a6e 100%);
+    border-color: #22d3ee;
+  }
+
+  .ff10-btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* PONR & Reset Danger CTA (6.29:1 white on #be123c) */
+  .ff10-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    background-color: #be123c;
+    border: 1px solid #fecdd3;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .ff10-btn-danger:hover:not(:disabled) {
+    background-color: #9f1239;
+  }
+
+  /* Top-rail controls on Ocean Cerulean command bar */
+  .ff10-rail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.7rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #f0f9ff;
+    background-color: rgba(4, 16, 29, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ff10-rail-btn:hover:not(:disabled) {
+    background-color: rgba(14, 52, 84, 0.94);
+    border-color: #22d3ee;
+  }
+
+  .ff10-rail-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ff10-rail-btn-active {
+    background-color: rgba(34, 211, 238, 0.22);
+    border-color: #22d3ee;
+    color: #cffafe;
+  }
+
+  /* High-contrast inline spoiler reveal button */
+  .ff10-spoiler-btn {
+    border: 1px solid #0f766e;
+    background-color: #ccfbf1;
+    color: #134e4a;
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff10-spoiler-btn:hover {
+    background-color: #99f6e4;
+    border-color: #042f2e;
+  }
+
+  .dark .ff10-spoiler-btn {
+    border-color: rgba(34, 211, 238, 0.82);
+    background-color: rgba(12, 74, 110, 0.76);
+    color: #cffafe;
+  }
+
+  .dark .ff10-spoiler-btn:hover {
+    background-color: rgba(14, 116, 144, 0.88);
+    border-color: #67e8f9;
+  }
+
+  .ff10-window-header .ff10-spoiler-btn {
+    border-color: rgba(34, 211, 238, 0.86);
+    background-color: rgba(4, 16, 29, 0.8);
+    color: #cffafe;
+  }
+
+  /* Form controls — Light-mode --border-input #335c75 on #fff = 7.0:1 (>= 3:1 AA) */
+  .ff10-input {
+    width: 100%;
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    transition: border-color 140ms ease;
+  }
+
+  .ff10-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .ff10-input:focus {
+    border-color: var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  .ff10-select {
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.45rem 0.7rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .ff10-select:focus {
+    border-color: var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* Sidebar pilgrimage navigation items */
+  .ff10-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    border: 1px solid transparent;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff10-nav-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--ink-primary);
+    border-color: var(--border-subtle);
+  }
+
+  .ff10-nav-item-active {
+    background: linear-gradient(90deg, rgba(12, 74, 110, 0.14) 0%, rgba(15, 118, 110, 0.18) 100%);
+    border-color: #0c4a6e;
+    color: var(--ink-primary);
+  }
+
+  .dark .ff10-nav-item-active {
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.22) 0%, rgba(14, 52, 84, 0.82) 100%);
+    border-color: #22d3ee;
+    color: #f0f9ff;
+  }
+
+  /* Text utilities — guaranteed >= 4.5:1 in BOTH themes */
+  .text-ink {
+    color: var(--ink-primary);
+  }
+
+  .text-ink-secondary {
+    color: var(--ink-secondary);
+  }
+
+  .text-ink-muted {
+    color: var(--ink-muted);
+  }
+
+  .text-aqua {
+    color: var(--accent-aqua);
+  }
+
+  .text-pyrefly {
+    color: var(--accent-pyrefly);
+  }
+
+  .text-ponr {
+    color: var(--accent-ponr);
+  }
+
+  .text-cerulean {
+    color: var(--accent-cerulean);
+  }
+
+  /* Badges & Pills */
+  .ff10-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+    border: 1px solid currentColor;
+  }
+
+  /* Spira Domain Pills — ALL >= 6.0:1 WCAG AA in BOTH Light & Dark */
+  .ff10-pill-celestial {
+    color: #78350f;
+    background-color: #fef3c7;
+    border-color: #b45309;
+  }
+
+  .dark .ff10-pill-celestial {
+    color: #fde68a;
+    background-color: rgba(146, 64, 14, 0.82);
+    border-color: #fbbf24;
+  }
+
+  .ff10-pill-aqua {
+    color: #115e59;
+    background-color: #ccfbf1;
+    border-color: #0f766e;
+  }
+
+  .dark .ff10-pill-aqua {
+    color: #67e8f9;
+    background-color: rgba(14, 116, 144, 0.78);
+    border-color: #22d3ee;
+  }
+
+  .ff10-pill-sphere {
+    color: #0c4a6e;
+    background-color: #e0f2fe;
+    border-color: #0369a1;
+  }
+
+  .dark .ff10-pill-sphere {
+    color: #bae6fd;
+    background-color: rgba(12, 74, 110, 0.88);
+    border-color: #38bdf8;
+  }
+
+  /* Pilgrimage Act Pills */
+  .era-act-1 {
+    color: var(--act-1);
+    background-color: var(--act-1-bg);
+  }
+
+  .era-act-2 {
+    color: var(--act-2);
+    background-color: var(--act-2-bg);
+  }
+
+  .era-act-3 {
+    color: var(--act-3);
+    background-color: var(--act-3-bg);
+  }
+
+  /* Light-ink overrides inside always-dark Ocean Cerulean .ff10-window-header */
+  .ff10-window-header .ff10-pill {
+    background-color: rgba(4, 16, 29, 0.88);
+  }
+
+  .ff10-window-header .era-act-1 {
+    color: #5eead4;
+    border-color: #2dd4bf;
+  }
+
+  .ff10-window-header .era-act-2 {
+    color: #7dd3fc;
+    border-color: #38bdf8;
+  }
+
+  .ff10-window-header .era-act-3 {
+    color: #fde68a;
+    border-color: #fbbf24;
+  }
+
+  .ff10-window-header .ff10-pill-celestial {
+    color: #fde68a;
+    border-color: #fbbf24;
+  }
+
+  .ff10-window-header .ff10-pill-aqua {
+    color: #67e8f9;
+    border-color: #22d3ee;
+  }
+
+  .ff10-window-header .ff10-pill-sphere {
+    color: #bae6fd;
+    border-color: #38bdf8;
+  }
+
+  .ff10-window-header .recovery-permanent-missable {
+    color: #ffffff;
+    background-color: #be123c;
+    border-color: #fda4af;
+  }
+
+  .ff10-window-header .recovery-dark-aeon-gated {
+    color: #f5d0fe;
+    background-color: rgba(88, 28, 135, 0.9);
+    border-color: #e879f9;
+  }
+
+  .ff10-window-header .recovery-revisitable {
+    color: #5eead4;
+    border-color: #2dd4bf;
+  }
+
+  .ff10-window-header .recovery-automatic {
+    color: #bae6fd;
+    border-color: #38bdf8;
+  }
+
+  /* Recovery Status Pills (WCAG AA >= 6.29:1 in both themes) */
+  .recovery-permanent-missable {
+    color: #ffffff;
+    background-color: #be123c;
+    border-color: #9f1239;
+  }
+
+  .dark .recovery-permanent-missable {
+    color: #ffffff;
+    background-color: #be123c;
+    border-color: #fb7185;
+  }
+
+  .recovery-dark-aeon-gated {
+    color: #581c87;
+    background-color: #f3e8ff;
+    border-color: #7e22ce;
+  }
+
+  .dark .recovery-dark-aeon-gated {
+    color: #f5d0fe;
+    background-color: rgba(88, 28, 135, 0.86);
+    border-color: #e879f9;
+  }
+
+  .recovery-revisitable {
+    color: #115e59;
+    background-color: #ccfbf1;
+    border-color: #0f766e;
+  }
+
+  .dark .recovery-revisitable {
+    color: #5eead4;
+    background-color: rgba(17, 94, 89, 0.78);
+    border-color: #2dd4bf;
+  }
+
+  .recovery-automatic {
+    color: #0c4a6e;
+    background-color: #e0f2fe;
+    border-color: #0369a1;
+  }
+
+  .dark .recovery-automatic {
+    color: #bae6fd;
+    background-color: rgba(12, 74, 110, 0.88);
+    border-color: #38bdf8;
+  }
+
+  /* PONR & Pre-Cutoff Gate Cards */
+  .ff10-ponr-card,
+  .ff10-gate-ponr {
+    border: 2px solid #9f1239;
+    background-color: #fff1f2;
+    color: #0b1929;
+    border-radius: 0.5rem;
+  }
+
+  .dark .ff10-ponr-card,
+  .dark .ff10-gate-ponr {
+    border-color: #fb7185;
+    background-color: rgba(136, 19, 55, 0.44);
+    color: #f0f9ff;
+  }
+
+  .ff10-ponr-banner {
+    border: 2px solid #9f1239;
+    background: linear-gradient(90deg, #ffe4e6 0%, #fff1f2 100%);
+    color: #4c0519;
+  }
+
+  .dark .ff10-ponr-banner {
+    border-color: #fb7185;
+    background: linear-gradient(90deg, rgba(159, 18, 57, 0.64) 0%, rgba(136, 19, 55, 0.42) 100%);
+    color: #fff1f2;
+  }
+
+  .ff10-gate-pending {
+    border: 2px solid #92400e;
+    background-color: #fffbeb;
+    color: #0b1929;
+  }
+
+  .dark .ff10-gate-pending {
+    border-color: #fbbf24;
+    background-color: rgba(120, 53, 15, 0.38);
+    color: #f0f9ff;
+  }
+
+  .ff10-gate-safe {
+    border: 2px solid #0f766e;
+    background-color: #f0fdfa;
+    color: #0b1929;
+  }
+
+  .dark .ff10-gate-safe {
+    border-color: #2dd4bf;
+    background-color: rgba(17, 94, 89, 0.42);
+    color: #f0f9ff;
+  }
+
+  .ff10-boss-card {
+    border: 1.5px solid #0c4a6e;
+    background: linear-gradient(180deg, #ffffff 0%, #e6f0f5 100%);
+  }
+
+  .dark .ff10-boss-card {
+    border-color: rgba(56, 189, 248, 0.64);
+    background: linear-gradient(155deg, rgba(11, 36, 59, 0.9) 0%, rgba(6, 20, 37, 0.97) 100%);
+  }
+
+  /* Native <progress> meters — separate Light & Dark fills, ZERO inline style=, >= 3:1 border & fill */
+  .ff10-progress {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 0.625rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-panel-muted);
+  }
+
+  .ff10-progress-sm {
+    height: 0.45rem;
+  }
+
+  .ff10-progress::-webkit-progress-bar {
+    background-color: var(--bg-panel-muted);
+    border-radius: 9999px;
+  }
+
+  .ff10-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #0f766e 0%, #115e59 100%);
+    border-radius: 9999px;
+    transition: width 220ms ease;
+  }
+
+  .ff10-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #0f766e 0%, #115e59 100%);
+    border-radius: 9999px;
+  }
+
+  .dark .ff10-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #0284c7 0%, #22d3ee 100%);
+  }
+
+  .dark .ff10-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #0284c7 0%, #22d3ee 100%);
+  }
+
+  .ff10-progress-pyrefly::-webkit-progress-value {
+    background: linear-gradient(90deg, #92400e 0%, #b45309 100%);
+  }
+
+  .ff10-progress-pyrefly::-moz-progress-bar {
+    background: linear-gradient(90deg, #92400e 0%, #b45309 100%);
+  }
+
+  .dark .ff10-progress-pyrefly::-webkit-progress-value {
+    background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
+  }
+
+  .dark .ff10-progress-pyrefly::-moz-progress-bar {
+    background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
+  }
+
+  /* Collapsible <details> styling */
+  .ff10-details {
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+    background-color: var(--bg-panel-muted);
+    overflow: hidden;
+  }
+
+  .ff10-details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.6rem 0.85rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    user-select: none;
+  }
+
+  .ff10-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ff10-details > summary:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .ff10-details > summary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  .ff10-details[open] > summary {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .ff10-details-chevron {
+    transition: transform 160ms ease;
+  }
+
+  .ff10-details[open] .ff10-details-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Modal Backdrops */
+  .ff10-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(4, 16, 29, 0.84);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .ff10-modal-backdrop-conflict {
+    z-index: 60;
+  }
+
+  /* Jump target pulse */
+  @keyframes ff10TargetFlash {
+    0% {
+      box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.88);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(34, 211, 238, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+    }
+  }
+
+  .ff10-target-highlight {
+    animation: ff10TargetFlash 1.4s ease-out 2;
+    border-color: #22d3ee;
+  }
+
+  /* Bespoke Zanarkand Pyrefly Night & Besaid Lagoon SVG Theme-Adaptive Classes */
+  .svg-bg,
+  .svg-bg-plate {
+    fill: #e6f0f5;
+    stroke: #0c4a6e;
+  }
+
+  .dark .svg-bg,
+  .dark .svg-bg-plate {
+    fill: #04101d;
+    stroke: #38bdf8;
+  }
+
+  .svg-bg-inner {
+    fill: #ffffff;
+    stroke: #335c75;
+  }
+
+  .dark .svg-bg-inner {
+    fill: #081c30;
+    stroke: #22d3ee;
+  }
+
+  .svg-card {
+    fill: #ffffff;
+    stroke: #0c4a6e;
+  }
+
+  .dark .svg-card {
+    fill: #0b243b;
+    stroke: #38bdf8;
+  }
+
+  .svg-card-done {
+    fill: #ccfbf1;
+    stroke: #0f766e;
+  }
+
+  .dark .svg-card-done {
+    fill: #115e59;
+    stroke: #2dd4bf;
+  }
+
+  .svg-card-ponr {
+    fill: #ffe4e6;
+    stroke: #9f1239;
+  }
+
+  .dark .svg-card-ponr {
+    fill: #4c0519;
+    stroke: #fb7185;
+  }
+
+  .svg-card-dark-aeon {
+    fill: #f3e8ff;
+    stroke: #7e22ce;
+  }
+
+  .dark .svg-card-dark-aeon {
+    fill: #3b0764;
+    stroke: #e879f9;
+  }
+
+  .svg-ponr-badge {
+    fill: #be123c;
+    stroke: #fecdd3;
+  }
+
+  .dark .svg-ponr-badge {
+    fill: #be123c;
+    stroke: #fecdd3;
+  }
+
+  .svg-aqua-badge {
+    fill: #0f766e;
+    stroke: #99f6e4;
+  }
+
+  .dark .svg-aqua-badge {
+    fill: #0284c7;
+    stroke: #bae6fd;
+  }
+
+  .svg-pyrefly-badge {
+    fill: #92400e;
+    stroke: #fde68a;
+  }
+
+  .dark .svg-pyrefly-badge {
+    fill: #d97706;
+    stroke: #fef08a;
+  }
+
+  .svg-title {
+    fill: #0b1929;
+    font-family: 'Cinzel', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+  }
+
+  .dark .svg-title {
+    fill: #f0f9ff;
+  }
+
+  .svg-subtitle,
+  .svg-sublabel {
+    fill: #1e3a52;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
+  }
+
+  .dark .svg-subtitle,
+  .dark .svg-sublabel {
+    fill: #bae6fd;
+  }
+
+  .svg-label {
+    fill: #0b1929;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  .dark .svg-label {
+    fill: #f0f9ff;
+  }
+
+  .svg-mono {
+    fill: #115e59;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .dark .svg-mono {
+    fill: #67e8f9;
+  }
+
+  svg g[role='button']:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .svg-route-line {
+    stroke: #0c4a6e;
+    fill: none;
+  }
+
+  .dark .svg-route-line {
+    stroke: #38bdf8;
+  }
+
+  .svg-route-branch {
+    stroke: #0f766e;
+    fill: none;
+  }
+
+  .dark .svg-route-branch {
+    stroke: #22d3ee;
+  }
+
+  .svg-accent-stroke {
+    stroke: #a8c4d4;
+  }
+
+  .dark .svg-accent-stroke {
+    stroke: rgba(56, 189, 248, 0.36);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ff10-target-highlight {
+    animation: none;
+  }
+}

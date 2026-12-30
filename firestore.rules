@@ -1,0 +1,65 @@
+rules_version = '2';
+
+// STANDALONE RULES FOR FFX-Guide (slug: ff10) ONLY.
+// WARNING: NEVER deploy or paste this standalone file over a shared Firebase project's live rules!
+// Shared Firebase projects (such as `ff-guides`) host multiple guide apps with distinct schemas.
+// If integrating validFf10Doc() into shared live rules, back up existing rules first and remember
+// overlapping Firestore match blocks are OR-combined: guard wildcard rules with
+// `(guideSlug != 'ff10' || validFf10Doc())` so other guides and collections stay untouched.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validPreferences(p) {
+      return p is map
+        && p.size() <= 4
+        && p.keys().hasOnly(['theme', 'spoilerSafe', 'namingPlatform', 'sphereGridMode'])
+        && (!('theme' in p) || p.theme in ['light', 'dark'])
+        && (!('spoilerSafe' in p) || p.spoilerSafe is bool)
+        && (!('namingPlatform' in p) || p.namingPlatform in ['ps-steam', 'xbox-switch'])
+        && (!('sphereGridMode' in p) || p.sphereGridMode in ['standard', 'expert']);
+    }
+
+    function validCheckedKeys(c) {
+      let joined = c.keys().join(',');
+      return c.values().hasOnly([true])
+        && !('constructor' in c)
+        && !('prototype' in c)
+        && joined.size() <= 64000
+        && joined.split(',').size() == c.size()
+        && joined.matches('^[a-z0-9][a-z0-9_-]{0,63}(,[a-z0-9][a-z0-9_-]{0,63})*$');
+    }
+
+    function validChecked(c) {
+      return c is map
+        && c.size() <= 2000
+        && (c.size() == 0 || validCheckedKeys(c));
+    }
+
+    function validFf10Doc() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['checked', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.keys().hasOnly(['checked', 'notes', 'preferences', 'guideSlug', 'schemaVersion', 'updatedAt', 'clientUpdatedAt'])
+        && data.guideSlug == 'ff10'
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && validChecked(data.checked)
+        && data.updatedAt == request.time
+        && (!('clientUpdatedAt' in data) || (data.clientUpdatedAt is int && data.clientUpdatedAt >= 0 && data.clientUpdatedAt <= 8640000000000000))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 8000))
+        && (!('preferences' in data) || validPreferences(data.preferences));
+    }
+
+    match /users/{userId}/guides/ff10 {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFf10Doc();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

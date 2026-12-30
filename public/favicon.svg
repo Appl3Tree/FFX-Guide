@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ff10FavBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b243b"/>
+      <stop offset="100%" stop-color="#04101d"/>
+    </linearGradient>
+    <radialGradient id="ff10FavSphere" cx="44%" cy="40%" r="54%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="40%" stop-color="#22d3ee"/>
+      <stop offset="80%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="ff10FavPyrefly" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="url(#ff10FavBg)" stroke="#38bdf8" stroke-width="2.4"/>
+  <rect x="6.5" y="6.5" width="51" height="51" rx="9.5" fill="none" stroke="#bae6fd" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Sphere Grid Orbit Rings -->
+  <ellipse cx="32" cy="34" rx="22" ry="10.5" transform="rotate(-24 32 34)" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.6"/>
+  <ellipse cx="32" cy="34" rx="21" ry="9.5" transform="rotate(28 32 34)" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.3"/>
+  <!-- Water / Memory Sphere Core -->
+  <circle cx="32" cy="34" r="12.5" fill="url(#ff10FavSphere)" stroke="#e0f2fe" stroke-width="1.5"/>
+  <ellipse cx="28" cy="29.5" rx="4.5" ry="2.4" transform="rotate(-28 28 29.5)" fill="#ffffff" fill-opacity="0.75"/>
+  <!-- Rising Pyrefly Motes -->
+  <circle cx="48" cy="17" r="6.5" fill="url(#ff10FavPyrefly)"/>
+  <circle cx="48" cy="17" r="2.2" fill="#fef9c3"/>
+  <circle cx="17" cy="20" r="4.8" fill="url(#ff10FavPyrefly)"/>
+  <circle cx="17" cy="20" r="1.6" fill="#fef08a"/>
+  <circle cx="49" cy="46" r="4.2" fill="url(#ff10FavPyrefly)"/>
+  <circle cx="49" cy="46" r="1.4" fill="#fde68a"/>
+  <circle cx="21" cy="49" r="3.4" fill="url(#ff10FavPyrefly)"/>
+  <circle cx="21" cy="49" r="1.2" fill="#fef08a"/>
+</svg>
