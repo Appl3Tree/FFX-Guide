@@ -54,7 +54,7 @@ function isElementVisibleForFocus(el: HTMLElement): boolean {
   if (
     el.tabIndex < 0 ||
     el.hasAttribute('disabled') ||
-    el.closest('[hidden], [aria-hidden="true"]')
+    el.closest('[hidden], [aria-hidden="true"], [inert]')
   ) {
     return false;
   }
@@ -217,9 +217,19 @@ export function useModalDialog(
         if (canFocusNow) {
           previousActive.focus({ preventScroll: true });
         } else {
-          // Preserve pre-modal trigger across modal-to-modal handoffs (e.g. AuthModal -> SyncConflictModal
-          // while header controls are temporarily disabled during conflict resolution).
+          // Preserve pre-modal trigger across modal-to-modal handoffs (e.g. AuthModal -> SyncConflictModal)
+          // AND restore focus once the parent shell clears `inert` at the end of the same React commit.
           stashHandoffReturnFocus(previousActive);
+          queueMicrotask(() => {
+            if (
+              modalStack.length === 0 &&
+              previousActive.isConnected &&
+              (!(previousActive instanceof HTMLElement) ||
+                isElementVisibleForFocus(previousActive))
+            ) {
+              previousActive.focus({ preventScroll: true });
+            }
+          });
         }
       }
     };

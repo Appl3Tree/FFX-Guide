@@ -446,6 +446,7 @@ export interface BestiaryEntry {
   act: PilgrimageAct;
   region: string;
   category: BestiaryCategory;
+  species?: string;
   locations: readonly string[];
   hp: string;
   mp?: string;
@@ -506,6 +507,131 @@ export interface EditionDelta {
   impactNote: string;
 }
 
+export type SphereGridAbilityCategory =
+  | 'skill'
+  | 'special'
+  | 'wht-magic'
+  | 'blk-magic';
+
+export interface CoreCommandEntry {
+  readonly id: string;
+  readonly group: 'main' | 'sub' | 'aeon-command' | 'magus-ai' | 'trigger';
+  readonly name: string;
+  readonly rank: string;
+  readonly effect: string;
+}
+
+export interface SphereGridAbilityEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly category: SphereGridAbilityCategory;
+  readonly mp: number;
+  readonly rank: number;
+  readonly power?: number;
+  readonly flags?: string;
+  readonly stdGrid: string;
+  readonly expGrid?: string;
+  readonly edition: 'all' | 'hd-int' | 'hd-nerfed';
+  readonly aeonTeachItem?: string;
+  readonly aeonTeachQty?: number;
+  readonly aeonDefaults?: string;
+  readonly effect: string;
+}
+
+export interface AeonUniqueAbilityEntry {
+  readonly id: string;
+  readonly aeon: string;
+  readonly name: string;
+  readonly rank: number;
+  readonly overdriveName: string;
+  readonly overdriveRank: number;
+  readonly koRecoveryBattles: number;
+  readonly effect: string;
+}
+
+export interface CharacterGridPathEntry {
+  readonly heroId: string;
+  readonly heroName: string;
+  readonly gridColor: string;
+  readonly flowsInto: string;
+  readonly startingAbilities: readonly string[];
+  readonly orderedMilestones: readonly {
+    readonly ability: string;
+    readonly sLvNote: string;
+    readonly hdOnly?: boolean;
+  }[];
+  readonly expertNotes: string;
+}
+
+export interface SphereCatalogEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly group:
+    | 'red-activate'
+    | 'key-lock'
+    | 'purple-stat'
+    | 'yellow-remote'
+    | 'blue-warp'
+    | 'aqua-reset';
+  readonly effect: string;
+  readonly primarySource: string;
+}
+
+export interface CtbTickRow {
+  readonly agilityRange: string;
+  readonly tickSpeed: number;
+}
+
+export interface AutoAbilityEntry {
+  readonly id: string;
+  readonly slot: 'weapon' | 'armor';
+  readonly name: string;
+  readonly group: string;
+  readonly item: string;
+  readonly qty: number | null;
+  readonly baseValueGil: number;
+  readonly edition: 'all' | 'hd-int';
+  readonly curatedPriority?: 'essential' | 'meta' | 'utility';
+  readonly effect: string;
+}
+
+export interface StatusEffectEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly polarity: 'positive' | 'neutral' | 'negative' | 'combat';
+  readonly effect: string;
+  readonly cure: string;
+  readonly ribbonBlocked?: boolean;
+  readonly notes?: string;
+}
+
+export interface BlitzballTechniqueEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly group:
+    | 'special-shot'
+    | 'status-shot'
+    | 'status-pass'
+    | 'volley'
+    | 'status-tackle'
+    | 'drain-tackle'
+    | 'evasion'
+    | 'anti-status'
+    | 'goalie'
+    | 'passive'
+    | 'unlock';
+  readonly hpCost: string;
+  readonly acquisition: 'Techcopy' | 'Prize' | 'Minigame' | 'Special';
+  readonly effect: string;
+  readonly notes?: string;
+}
+
+export interface BlitzballPrizeRow {
+  readonly competition: 'league' | 'tournament';
+  readonly placement: string;
+  readonly pool: string;
+}
+
 export type SearchDocumentKind =
   | 'walkthrough'
   | 'primer'
@@ -517,6 +643,10 @@ export type SearchDocumentKind =
   | 'ronso-rage'
   | 'mix'
   | 'blitzball'
+  | 'blitz-tech'
+  | 'ability'
+  | 'auto-ability'
+  | 'status'
   | 'arena'
   | 'dark-aeon'
   | 'customize'

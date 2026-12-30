@@ -911,14 +911,15 @@
     stroke: #fecdd3;
   }
 
+  /* Pair .svg-aqua-badge and .svg-pyrefly-badge text with fill-white dark:fill-slate-950 (>= 5.38:1 Light, >= 11.3:1 Dark) */
   .svg-aqua-badge {
     fill: #0f766e;
     stroke: #99f6e4;
   }
 
   .dark .svg-aqua-badge {
-    fill: #0284c7;
-    stroke: #bae6fd;
+    fill: #22d3ee;
+    stroke: #ecfeff;
   }
 
   .svg-pyrefly-badge {
@@ -927,8 +928,8 @@
   }
 
   .dark .svg-pyrefly-badge {
-    fill: #d97706;
-    stroke: #fef08a;
+    fill: #fbbf24;
+    stroke: #fef9c3;
   }
 
   .svg-title {

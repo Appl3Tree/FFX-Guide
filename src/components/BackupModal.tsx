@@ -34,6 +34,8 @@ export function BackupModal({
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const dialogRef = useRef<HTMLDivElement | null>(null);
+  const resetTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const confirmCancelRef = useRef<HTMLButtonElement | null>(null);
   const activeReaderRef = useRef<FileReader | null>(null);
   const readTokenRef = useRef(0);
   const sessionUidRef = useRef<string | null>(sessionUid);
@@ -144,7 +146,7 @@ export function BackupModal({
     if (!applied) {
       setFeedback({
         kind: 'err',
-        text: 'Backup restore cancelled because the active account session changed. Please retry.',
+        text: 'Backup restore cancelled because the active account session changed or a sync conflict requires resolution first.',
       });
       return;
     }
@@ -327,8 +329,14 @@ export function BackupModal({
             </h3>
             {!confirmReset ? (
               <button
+                ref={resetTriggerRef}
                 type="button"
-                onClick={() => setConfirmReset(true)}
+                onClick={() => {
+                  setConfirmReset(true);
+                  window.requestAnimationFrame(() => {
+                    confirmCancelRef.current?.focus({ preventScroll: true });
+                  });
+                }}
                 className="ff10-btn text-rose-800 dark:text-rose-300"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
@@ -346,10 +354,13 @@ export function BackupModal({
                   onClick={() => {
                     const applied = onResetProgress(sessionUidRef.current);
                     setConfirmReset(false);
+                    window.requestAnimationFrame(() => {
+                      resetTriggerRef.current?.focus({ preventScroll: true });
+                    });
                     if (!applied) {
                       setFeedback({
                         kind: 'err',
-                        text: 'Checklist reset cancelled because the active account session changed. Please retry.',
+                        text: 'Checklist reset cancelled because the active account session changed or a sync conflict requires resolution first.',
                       });
                       return;
                     }
@@ -360,8 +371,14 @@ export function BackupModal({
                   Confirm Reset
                 </button>
                 <button
+                  ref={confirmCancelRef}
                   type="button"
-                  onClick={() => setConfirmReset(false)}
+                  onClick={() => {
+                    setConfirmReset(false);
+                    window.requestAnimationFrame(() => {
+                      resetTriggerRef.current?.focus({ preventScroll: true });
+                    });
+                  }}
                   className="ff10-btn text-xs"
                 >
                   Cancel

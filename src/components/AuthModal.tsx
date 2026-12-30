@@ -66,10 +66,15 @@ export function AuthModal({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  const safeClose = () => {
+    if (busy) return;
+    onClose();
+  };
+
   useModalDialog({
     open,
     containerRef: dialogRef,
-    onClose,
+    onClose: safeClose,
   });
 
   useEffect(() => {
@@ -195,7 +200,7 @@ export function AuthModal({
       aria-modal="true"
       aria-label="Cloud Sync and Account"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) safeClose();
       }}
     >
       <div
@@ -214,7 +219,8 @@ export function AuthModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={safeClose}
+            disabled={busy}
             className="ff10-rail-btn px-2 py-1"
             aria-label="Close cloud sync modal"
           >

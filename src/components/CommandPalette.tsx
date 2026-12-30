@@ -26,6 +26,10 @@ const KIND_LABELS: Record<SearchDocument['kind'], string> = {
   'ronso-rage': 'Ronso Rage',
   mix: 'Rikku Mix',
   blitzball: 'Blitzball',
+  'blitz-tech': 'Blitz Tech',
+  ability: 'Ability',
+  'auto-ability': 'Auto-Ability',
+  status: 'Status',
   arena: 'Arena',
   'dark-aeon': 'Dark Aeon',
   customize: 'Customize',
@@ -149,8 +153,8 @@ export function CommandPalette({
   if (!open) return null;
 
   const indexingLabel = catalogTotalEntries
-    ? `Indexing full ${catalogTotalEntries}-entry Bestiary & Items catalogs...`
-    : 'Indexing full Bestiary & Items catalogs...';
+    ? `Indexing full ${catalogTotalEntries}-entry Spira reference catalogs...`
+    : 'Indexing full Spira reference catalogs...';
 
   return (
     <div

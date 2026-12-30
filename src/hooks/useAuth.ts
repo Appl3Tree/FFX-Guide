@@ -73,7 +73,7 @@ export async function shouldAutoBootFirebase(): Promise<boolean> {
         return false;
       }
     }
-    return true;
+    return false;
   }
   return false;
 }
@@ -380,6 +380,18 @@ export function useAuth(options: UseAuthOptions = {}): UseAuthResult {
       try {
         await authModule.sendPasswordResetEmail(authClient, trimmedEmail);
       } catch (err) {
+        // P4-04: Suppress auth/user-not-found on password reset to prevent account enumeration
+        // even on Firebase projects without Email Enumeration Protection enabled.
+        const code =
+          typeof err === 'object' &&
+          err !== null &&
+          'code' in err &&
+          typeof (err as { code?: unknown }).code === 'string'
+            ? (err as { code: string }).code
+            : '';
+        if (code === 'auth/user-not-found') {
+          return;
+        }
         const message = formatAuthError(
           err,
           'Could not send a password reset email right now.',

@@ -222,11 +222,29 @@ export function useGuideProgress(): {
   sendResetEmail: (email: string) => Promise<void>;
   signOutUser: () => Promise<void>;
 } {
-  const [state, setState] = useState<GuideState>(() =>
-    hasLocalStateRecord(null)
+  const [state, setState] = useState<GuideState>(() => {
+    const base = hasLocalStateRecord(null)
       ? loadLocalState(null)
-      : createThemeSeededDefaultState(),
-  );
+      : createThemeSeededDefaultState();
+    // P1-3: Prevent Light <-> Dark flash on reload for signed-in users with a residual :guest cache
+    if (firebaseEnabled && typeof window !== 'undefined') {
+      try {
+        const hasSessionHint =
+          window.localStorage.getItem('ff10Guide.cloudSessionHint.v1') === '1' ||
+          window.localStorage.getItem('ff-guides:sso') === '1';
+        const mirrored = window.localStorage.getItem(THEME_MIRROR_KEY);
+        if (hasSessionHint && (mirrored === 'light' || mirrored === 'dark')) {
+          return {
+            ...base,
+            preferences: { ...base.preferences, theme: mirrored },
+          };
+        }
+      } catch {
+        // Ignore restricted storage access
+      }
+    }
+    return base;
+  });
   const [syncStatus, setSyncStatus] = useState<SyncStatus>(() =>
     firebaseEnabled ? 'signed-out' : 'local-only',
   );
@@ -358,11 +376,20 @@ export function useGuideProgress(): {
     }, SYNC_DEBOUNCE_MS);
   }, [clearDebounceTimer, flushCloudWrite]);
 
+  const signingOutRef = useRef(false);
+
   const commitLocalState = useCallback(
     (next: GuideState, kind: 'progress' | 'preferences' = 'progress') => {
+      if (signingOutRef.current) return;
       const clean = sanitizeState(next);
       stateRef.current = clean;
       setState(clean);
+
+      // P4-01: Never persist authenticated edits/imports/notes into `:guest` storage
+      // while a guest-migration cloud load is pending or failed; promote to `:uid:<uid>`.
+      if (activeUidRef.current !== null && persistUidRef.current === null) {
+        persistUidRef.current = activeUidRef.current;
+      }
       saveLocalState(clean, persistUidRef.current);
 
       if (
@@ -384,6 +411,29 @@ export function useGuideProgress(): {
 
   const handleAuthStateChange = useCallback(
     (nextUser: User | null, clients: FirebaseClients) => {
+      // P4-02: Snapshot prior session sync cleanliness before resetting refs so
+      // cross-tab / Shared Suite SSO sign-out or account switch scrubs per-UID cache.
+      const priorUid = activeUidRef.current;
+      const priorSyncedCleanly =
+        priorUid !== null &&
+        cloudReadyRef.current &&
+        conflictRef.current === null &&
+        ((lastSyncedHashRef.current !== null &&
+          hashState(stateRef.current) === lastSyncedHashRef.current) ||
+          (lastSyncedHashRef.current === null &&
+            !hasMeaningfulProgress(stateRef.current) &&
+            !progressDirtyBeforeCloudLoadRef.current &&
+            !prefDirtyBeforeCloudLoadRef.current));
+
+      if (
+        priorUid &&
+        (!nextUser || nextUser.uid !== priorUid) &&
+        priorSyncedCleanly
+      ) {
+        clearLocalState(priorUid);
+      }
+
+      signingOutRef.current = false;
       const gen = ++authGenRef.current;
       clearDebounceTimer();
       writePendingRef.current = false;
@@ -547,6 +597,7 @@ export function useGuideProgress(): {
             !progressDirtyBeforeCloudLoadRef.current &&
             !prefDirtyBeforeCloudLoadRef.current);
         if (syncedCleanly) {
+          signingOutRef.current = true;
           clearLocalState(uid);
         }
       }
@@ -706,7 +757,11 @@ export function useGuideProgress(): {
 
   const replaceState = useCallback(
     (next: GuideState, expectedUid: string | null): boolean => {
-      if (!isExpectedSessionUid(expectedUid, activeUidRef.current)) {
+      if (
+        !isExpectedSessionUid(expectedUid, activeUidRef.current) ||
+        conflictRef.current !== null ||
+        signingOutRef.current
+      ) {
         return false;
       }
       const clean = sanitizeState(next);
@@ -721,7 +776,11 @@ export function useGuideProgress(): {
 
   const resetProgress = useCallback(
     (expectedUid: string | null): boolean => {
-      if (!isExpectedSessionUid(expectedUid, activeUidRef.current)) {
+      if (
+        !isExpectedSessionUid(expectedUid, activeUidRef.current) ||
+        conflictRef.current !== null ||
+        signingOutRef.current
+      ) {
         return false;
       }
       const prev = stateRef.current;
@@ -877,6 +936,13 @@ export function useGuideProgress(): {
     signInWithEmail: auth.signInWithEmail,
     createAccount: auth.createAccount,
     sendResetEmail: auth.sendResetEmail,
-    signOutUser: auth.signOutUser,
+    signOutUser: async () => {
+      try {
+        await auth.signOutUser();
+      } catch (err) {
+        signingOutRef.current = false;
+        throw err;
+      }
+    },
   };
 }

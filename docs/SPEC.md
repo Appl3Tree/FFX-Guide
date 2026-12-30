@@ -43,27 +43,27 @@
 
 ## 5. Gate 0 — GameFAQs 100% TOC Parity Matrix
 
-| Major System / Domain | `bover_87` HD Remaster (`faqs/79145`) & `Jegged` 100% | `FFX-Guide` Module & View |
+| Major System / Domain | `bover_87` HD Remaster (`faqs/79145`), `Split_Infinity` (`faqs/18197`) & `Jegged` 100% | `FFX-Guide` Module & View |
 | --- | --- | --- |
-| Chronological Pilgrimage Walkthrough (Acts 1–3) | Walkthrough Chapters / 32-Ch Jegged | `src/data/walkthrough.ts` (`walkthrough`) |
+| Chronological Pilgrimage Walkthrough (Acts 1–3) | Walkthrough Chapters / 32-Ch Jegged / `KeyBlade999` | `src/data/walkthrough.ts` (`walkthrough`) |
 | 6 Cloisters of Trials & Destruction Spheres | Cloisters / Anima Prerequisites | `src/data/walkthrough.ts`, `src/data/celestialsAndAeons.ts` (`walkthrough`, `celestials`) |
-| All 26 Al Bhed Primers & 10 Jecht Spheres | Learning Al Bhed / Jecht Spheres | `src/data/walkthrough.ts`, `src/data/partyAndOverdrives.ts` (`walkthrough`, `party`) |
+| All 26 Al Bhed Primers & 10 Jecht Spheres | Learning Al Bhed / Jecht Spheres | `src/data/walkthrough.ts`, `src/data/partyMixesBlitzball.ts` (`walkthrough`, `party`) |
 | Permanent Missables & Dark Aeon Roadblocks | Missable Item Walkthrough / Dark Aeons | `src/data/walkthrough.ts`, `src/data/progressIds.ts`, `scripts/audit-missables.mjs` |
 | Celestial Mirror, 7 Weapons, Crests & Sigils | Celestial Weapons / Minigames | `src/data/celestialsAndAeons.ts` (`celestials`) |
-| All 8 Aeons & Yojimbo Zanmato Mechanics | Aeons / Cavern of the Stolen Fayth | `src/data/celestialsAndAeons.ts` (`celestials`) |
-| 7 Party Heroes, 19 Fury, 12 Ronso Rages, 64 Mixes, 17 Modes | Overdrives / `Ceebs` Ultimania Mix List | `src/data/partyAndOverdrives.ts` (`party`) |
-| Sphere Grid (Standard vs. Expert), Don Tonberry AP & Stat-Maxing | Acquiring Resources / Stat-Maxing | `src/data/partyAndOverdrives.ts` (`party`) |
-| Blitzball, Jecht Shot, Reels & Durren Cutoff | Blitzball / Jecht Shot Challenge | `src/data/partyAndOverdrives.ts` (`party`) |
-| Monster Arena (102 Captures & 35 Creations) | Monster Arena / Rewards | `src/data/arenaAndDarkAeons.ts` (`arena`) |
-| 8 Dark Aeon Groups & Penance (`12M HP`) | The Dark Aeons / Penance | `src/data/arenaAndDarkAeons.ts` (`arena`) |
-| Omega Ruins 12-Chest RNG (`1/240`) | Omega Ruins Chests | `src/data/codexAndShops.ts` (`codex`) |
-| Equipment Customization, Steal, Bribe & Shops (`O'aka`, `Wantz`) | Shops / `Split_Infinity` Resources | `src/data/codexAndShops.ts` (`codex`) |
-| Complete Bestiary (`248+` Scope) & Item Encyclopedia | Enemy List / Items & Key Items | `src/data/bestiaryEncyclopedia.ts`, `src/data/itemsEncyclopedia.ts` (`codex`, pure leaf lazy chunks) |
-| 34 PS/Steam Trophies, 67 Xbox (`1,000G`), PC Boosters | Achievements / PSNProfiles / TrueAchievements | `src/data/trophiesAndEditions.ts` (`trophies`) |
+| All 8 Aeons, Yojimbo Zanmato & 67 Aeon Teaching Costs | Aeons / `tempest_storm34` (`faqs/69156`) | `src/data/celestialsAndAeons.ts`, `src/data/abilitiesAndStatuses.ts` (`celestials`) |
+| All 85 Sphere Grid Abilities, 29 Core Commands, 7 Paths, 30 Spheres & CTB Tick Table | Abilities / Characters / Stat-Maxing / Terence CTB | `src/data/abilitiesAndStatuses.ts`, `src/data/celestialsAndAeons.ts` (`celestials`) |
+| 7 Party Heroes, 19 Fury, 12 Ronso Rages, 64 Mixes, 17 Modes & 44 Status Effects | Overdrives / Status Effects / `Ceebs` Ultimania Mix List | `src/data/partyMixesBlitzball.ts`, `src/data/abilitiesAndStatuses.ts` (`party`) |
+| Blitzball, Jecht Shot, Reels, Durren, 60 Techs + `Tech Find` & Prize Tables | Blitzball / `AlaskaFox` (`faqs/19103`) / `Split_Infinity` Sec. 31 | `src/data/partyMixesBlitzball.ts`, `src/data/blitzballEncyclopedia.ts` (`party`) |
+| Monster Arena (102 Captures & 35 Creations) | Monster Arena / Rewards (`102/102` linked to Bestiary) | `src/data/arenaAndSuperbosses.ts` (`arena`) |
+| 8 Dark Aeon Groups & Penance (`12M HP`) | The Dark Aeons / Penance | `src/data/arenaAndSuperbosses.ts` (`arena`) |
+| All 127 HD Auto-Abilities (`53` Wpn + `74` Arm), 25 Curated Recipes & Equipment Price Formula | Equipment / Auto-Abilities / `Split_Infinity` Sec. 26 & 28 | `src/data/autoAbilities.ts`, `src/data/arenaAndSuperbosses.ts` (`codex`) |
+| Spira Town Shop Directory, `O'aka`, `Wantz` & Omega Ruins 12-Chest RNG (`1/240`) | Shops / Omega Ruins Chests | `src/data/arenaAndSuperbosses.ts` (`codex`) |
+| Complete Bestiary (`256` Ultimania `Sphere of Monster` Parity) & Item Encyclopedia (`200`) | Enemy List / Items & Key Items | `src/data/bestiaryEncyclopedia.ts`, `src/data/itemsEncyclopedia.ts` (`codex`, pure leaf lazy chunks) |
+| 34 PS/Steam Trophies, 67 Xbox (`1,000G`), PC Boosters | Achievements / PSNProfiles / TrueAchievements | `src/data/achievementsAndEditions.ts` (`trophies`) |
 
 ## 6. Hardened Core & Cold-Load Hygiene
 - **Slug & Keys:** `VITE_GUIDE_SLUG=ff10`, `base: '/FFX-Guide/'`, `STORAGE_KEY = 'ff10Guide.state.v2'`, `THEME_MIRROR_KEY = 'ff10Guide.theme.v1'`, `COMPANION_STORAGE_KEY = 'ff-guides:companion:ff10'`, Shared Suite SSO hint `'ff-guides:sso'` + `'ff10Guide.cloudSessionHint.v1'`.
-- **Cold-Load Hygiene (`0 B` Preload & `0` Static Entry Imports):** `vite.config.ts` splits `vendor`, `firebase`, `encyclopedia-bestiary`, and `encyclopedia-items` AND strips `firebase`, `encyclopedia-bestiary`, and `encyclopedia-items` from `<link rel="modulepreload">` via `build.modulePreload.resolveDependencies`. Both `bestiaryEncyclopedia.ts` and `itemsEncyclopedia.ts` are pure leaf data modules with zero runtime imports, enforced post-build by `npm run audit:data` in CI before Pages upload. Signed-out first visits never load Firebase (`shouldAutoBootFirebase()` returns `false` on blocked IndexedDB and checks only explicit SSO / Firebase auth artifacts — never `:uid:`/`:user:` keys).
+- **Cold-Load Hygiene (`0 B` Preload & `0` Static Entry Imports):** `vite.config.ts` splits `vendor`, `firebase`, `encyclopedia-bestiary`, `encyclopedia-items`, and `encyclopedia-reference` AND strips `firebase`, `encyclopedia-bestiary`, `encyclopedia-items`, and `encyclopedia-reference` from `<link rel="modulepreload">` via `build.modulePreload.resolveDependencies`. All lazy encyclopedia modules are pure leaf data modules with zero runtime imports, enforced post-build by `npm run audit:data -- --dist` in CI before Pages upload. Signed-out first visits never load Firebase (`shouldAutoBootFirebase()` returns `false` on blocked IndexedDB and checks only explicit SSO / Firebase auth artifacts — never `:uid:`/`:user:` keys).
 - **Pass 4 Security Hardening Standard:**
   - `FORBIDDEN_KEYS` uses computed `['__proto__']: true` on a `null`-prototype map alongside deep prototype-pollution defense and 1 MiB UTF-8 backup cap (`src/lib/backup.ts`).
   - `AuthModal` clears email/password state on close, mode switch, user change, Google sign-in, and sign-out.

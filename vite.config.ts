@@ -45,7 +45,8 @@ export default defineConfig(({ command, mode }) => {
             (dep) =>
               !dep.includes('firebase') &&
               !dep.includes('encyclopedia-bestiary') &&
-              !dep.includes('encyclopedia-items'),
+              !dep.includes('encyclopedia-items') &&
+              !dep.includes('encyclopedia-reference'),
           );
         },
       },
@@ -71,6 +72,13 @@ export default defineConfig(({ command, mode }) => {
             }
             if (normalized.includes('/src/data/itemsEncyclopedia.ts')) {
               return 'encyclopedia-items';
+            }
+            if (
+              normalized.includes('/src/data/abilitiesAndStatuses.ts') ||
+              normalized.includes('/src/data/autoAbilities.ts') ||
+              normalized.includes('/src/data/blitzballEncyclopedia.ts')
+            ) {
+              return 'encyclopedia-reference';
             }
           },
         },

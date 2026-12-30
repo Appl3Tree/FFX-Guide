@@ -71,7 +71,9 @@ export function CheckBoxRow({
             if (!disabled) onToggle();
           }}
           aria-labelledby={labelId}
-          aria-description={disabled ? disabledReason : undefined}
+          aria-describedby={
+            disabled && disabledReason ? `${id}-disabled-reason` : undefined
+          }
           className="peer sr-only"
         />
         <span
@@ -113,7 +115,12 @@ export function CheckBoxRow({
           </div>
         )}
         {disabled && disabledReason && (
-          <p className="mt-1 text-xs font-semibold text-ponr">{disabledReason}</p>
+          <p
+            id={`${id}-disabled-reason`}
+            className="mt-1 text-xs font-semibold text-ponr"
+          >
+            {disabledReason}
+          </p>
         )}
       </div>
     </div>

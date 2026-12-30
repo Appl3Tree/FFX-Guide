@@ -25,19 +25,20 @@
 ## 2. Complete Permanent Missables vs. Dark Aeon Roadblocks
 
 ### A. True Permanent Missables (Chronological)
-1. **Before entering Mushroom Rock Road (Operation Mi'ihen):** **O'aka XXIII donation window** closes at Mi'ihen Oldroad (`0–100 Gil` = `+100%`, `101–1,000` = `+50%`, `1,001–10,000` = `+20%`, **`10,001+ Gil` = `−30%` discount**; selecting *"Too pricey"* at Macalania applies a further `−25%` there).
-2. **Djose → before Moonflow:** Kimahri's unique **Halberd** (`Magic +20%`, no Piercing) from post-Djose NPC; O'aka's brief Moonflow **Snakehead** window (collection-only).
-3. **Lake Macalania pre-Temple:** Repurchase window for Tidus's 0-slot starting **Longsword** closes after Macalania Temple (collection-only).
+1. **Before entering Mushroom Rock Road (Operation Mi'ihen):** **O'aka XXIII donation window** closes at Mi'ihen Oldroad (`0–100 Gil` = `+100%`, `101–1,000` = `+50%`, `1,001–10,000` = `+20%`, **`10,001+ Gil` = `−30%` discount** — applies to **Mushroom Rock Road shops only**; Macalania ignores donations, starts at `200%`, and telling O'aka *"Too pricey"* cuts Macalania prices by `−25%` to `150%`).
+2. **Djose → before Moonflow:** Kimahri's unique **Halberd** (`Magic +20%`, no Piercing) from post-Djose NPC; O'aka's brief Moonflow South **Snakehead** spear (`3,075 Gil`, Kimahri, collection-only).
+3. **Lake Macalania pre-Temple:** Repurchase window for Tidus's 0-slot starting **Longsword** (`50 Gil`) closes after Macalania Temple (collection-only).
 4. **Al Bhed Home (Act 2 — PERMANENT PONR):**
    - **Al Bhed Primer XIX** — Home exterior entrance (left side near ruins).
-   - **Al Bhed Primer XX** — Home Living Quarters (bedside).
-   - **Al Bhed Primer XXI** — Home Main Corridor (northeast fork).
-   - *Optional resource window:* Strong Home Chimera yields early `Underdog's Secret`.
-5. **Bevelle Priests' Passage (Act 2 — PERMANENT PONR):**
+   - **Al Bhed Primer XX** — Home Living Quarters 1 (bedside).
+   - **Al Bhed Primer XXI** — Home Main Corridor (rightmost fork).
+   - *One-time puzzle chests:* Living Quarters 1 `Elixir` (9-choice #2) & `Friend Sphere` (`Sorry / Wait / Pardon`); Living Quarters 2 `Skill Sphere` (`Yes / Brother / Bikanel Island / Al Bhed`) & `Special Sphere` (4 randomized math equations in fixed `+ / - / × / +` order).
+5. **Bevelle Priests' Passage & Via Purifico (Act 2 — PERMANENT PONR):**
    - **Al Bhed Primer XXII** — Priests' Passage before entering the Cloister of Trials. Missing any of **XIX–XXII** permanently locks **Master Linguist** on that save file (short of compiling from another save).
-6. **Calm Lands first visit (before leaving north / riding away):** Tidus's **Magic Counter Buckler** from the mobile shop — unique armor carrying a weapon-exclusive ability (`Magic Counter` itself remains available on weapons / `Caladbolg`).
-7. **Mt. Gagazet Mountain Trail (first ascent, before Zanarkand completion — PERMANENT PONR):** Speak to **Wantz** on the trail! Skipping this conversation permanently prevents his **Act 3 Macalania Woods South** shop from appearing, which sells every character's **4-empty-slot weapons & armors** (`100,000 Gil` each — the cleanest base for endgame armor customization, though Omega Ruins enemies can still rarely drop 4-slot blanks).
-8. **Act 3 Fahrenheit Airship (before selecting `"Sin"` — PERMANENT PONR):** Recruit **Durren** at Calm Lands – Gorge Bottom (`Anti-Drain` direct learn; non-trophy missable).
+   - **Bevelle Cloister optional `Knight Lance`** + **Via Purifico 7 Yuna-maze chests** + **2 conditional Evrae Altana underwater chests (`Rematch` & `Avenger`)** forfeited if underwater locks are opened via Trigger Command.
+6. **Calm Lands first visit (immediate arrival — before entering Monster Arena east, exiting north, or training/riding a Chocobo & leaving/reloading):** Tidus's **Magic Counter Buckler (`25,050 Gil`)** from Rin's Mobile Travel Agency — the only armor in FFX carrying a weapon-exclusive ability.
+7. **Mt. Gagazet Mountain Trail (first ascent, before Zanarkand completion — PERMANENT PONR):** Speak to **Wantz** on the trail AND view the **Act 3 Highbridge/Bevelle scenes** so his **Act 3 Macalania Woods South** shop appears (`100,000 Gil` 4-empty-slot weapons & armors).
+8. **Act 3 Fahrenheit Airship (before selecting `"Sin"` — PERMANENT PONR):** Recruit **Durren** at Calm Lands – Gorge Bottom (`400 Gil/game`, starts with `Nap Pass 3`, peaks at `30 CA` around Lv. 50; only permanently missable Blitzball player; non-trophy).
 9. **Baaj Temple (`X: 11–16, Y: 57–63`, e.g. `12, 57`):** Single **Geosgaeno** fight has a `50%` chance to drop a unique **No Encounters weapon** (armor version remains fully customizable via `30× Purifying Salt`).
 10. **Omega Ruins 12-Chest Challenge:** Twelve chests split into 4 groups (`4 + 3 + 3 + 2`). Opening a trapped Mimic chest or leaving forfeits remaining chests in that group. Full 12/12 clear odds per configuration = **`1 / 240` (`0.42%`)**, awarding **`99× Warp Sphere`** on the 12th chest (optional; no trophy depends on it).
 11. **After defeating Penance:** Repeatable HD Remaster sources of **Master Spheres** (Dark Aeons & Penance's arms) vanish permanently (`Penance` body drops 3 once; `Nemesis` unlock grants 10 once).
@@ -150,4 +151,9 @@
   - Steam Community (`App 359870`, 69 Achievements): `https://steamcommunity.com/achievements/359870` | `https://steamcommunity.com/app/359870/discussions/0/364041517003907350`
   - TrueAchievements (Xbox 67 Achievements / `1,000G`): `https://www.trueachievements.com/game/Final-Fantasy-X-X2-HD-Remaster/achievements`
   - PCGamingWiki (PC Boosters): `https://www.pcgamingwiki.com/wiki/Final_Fantasy_X/X-2_HD_Remaster#Game_Boosters`
-  - Vorxu Mix Verification: `https://vorxu.com/final-fantasy-x/mix-list`
+  - Vorxu Data-Mined HD Verification: `https://vorxu.com/final-fantasy-x/mix-list` | `https://vorxu.com/final-fantasy-x/monsters` | `https://vorxu.com/final-fantasy-x/auto-abilities` | `https://vorxu.com/final-fantasy-x/shops`
+- **Additional Cross-Source Errata Resolved (Multi-Source Audit):**
+  - **Luca Sphere Theater (`ach-theater-enthusiast`):** `426,000 Gil` total (`50` Movie × `5,000` + `68` Music × `2,000` + `3` bonus Music `#M69–M71` = `71` Music); Movie `#41–50` unlock only after entering **Inside Sin** (`step-26`), before the Tower of the Dead PONR.
+  - **HD Remaster Bribe Formula:** `25× Max HP` = `100%` guaranteed success (`~±20%` quantity variance); `20× Max HP` = `75%` success (`100%` in original JP PS2 only).
+  - **Ability / Auto-Ability / Blitzball Single-Source Errata Resolved:** `Delay Buster` = `18 MP` (not `10`), `Entrust` = `8 MP` (not `0`), `Esuna` = `5 MP` (not `1`), `Mental Break` = `Rank 4` (not `5`), `Pain` = `Rank 6` (not `8`), `Focus` Aeon cost = `10× Mana Sphere` (not `5`), `Regen` Aeon cost = `60× Healing Spring` (not `50`), `Blizzara` Aeon cost = `2× Arctic Wind`, `Quick Pockets` = `Yuna` (Std Grid), `SOS Protect` = `8× Light Curtain`, `Triple Overdrive` = `30× Winning Formula`, `Stoneproof` = `20× Petrify Grenade`, Tournament 2nd prize = `20%` each (`100%` sum).
+  - **GameFAQs TOC Parity Programmatically Verified (`scripts/audit-data.mjs`):** `85` Sphere Grid Abilities (`67` Aeon teachable), `29` Core Commands, `10` Aeon Unique Specials, `44` Status Effects, `7` Character Grid Paths, `30` Spheres, `17` CTB Agility-to-Tick bands, `127` Obtainable HD Auto-Abilities (`53` Weapon + `74` Armor), `61` Blitzball Techniques (`60` + `Tech Find`), `8` Blitzball Prize Tables, `102/102` Capture-to-Bestiary `enemyId` links, `18+` Spira Shop counters, and `256` Ultimania-parity Bestiary entries (`100%` linked inline in walkthrough).
