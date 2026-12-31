@@ -196,7 +196,7 @@ export function PilgrimageRoutePonrSchematic({
           className="svg-bg-inner"
         />
         <text x="32" y="41" fontSize="14.5" className="svg-title">
-          SPIRA PILGRIMAGE ROUTE &amp; 10 PONR / DARK AEON GUARD GATES
+          SPIRA PILGRIMAGE ROUTE &amp; 10 CUTOFF / DARK AEON GATES
         </text>
         <rect
           x="756"

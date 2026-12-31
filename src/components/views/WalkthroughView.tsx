@@ -293,7 +293,7 @@ export function WalkthroughView({
               </h1>
               <p className="text-xs text-sky-100">
                 Zero-missable route with all 6 Cloisters of Trials, inline shops, boss tactics,
-                area encounters &amp; 10 PONR / Dark Aeon Guard Gates
+                area encounters &amp; 10 Point of No Return / Dark Aeon Gates
               </p>
             </div>
           </div>
@@ -398,10 +398,24 @@ export function WalkthroughView({
 
           {/* 26-Stop Compact Jump Strip */}
           <div className="ff10-panel-muted p-2.5">
-            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-ink-muted">
-              <span>
-                Quick Stop Jump Strip (crimson = Permanent PONR · violet = Dark Aeon Guard)
-              </span>
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-ink-muted">
+              <div className="flex flex-wrap items-center gap-3">
+                <span>Jump to Stop</span>
+                <span className="inline-flex items-center gap-1.5 font-normal">
+                  <span
+                    className="h-2 w-2 rounded-full bg-rose-600 dark:bg-rose-400"
+                    aria-hidden="true"
+                  />
+                  <span>Point of No Return</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-normal">
+                  <span
+                    className="h-2 w-2 rounded-full bg-violet-600 dark:bg-violet-300"
+                    aria-hidden="true"
+                  />
+                  <span>Dark Aeon Gate</span>
+                </span>
+              </div>
               <span>Click any # to jump</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -412,23 +426,38 @@ export function WalkthroughView({
                 const gateSafe = step.gate
                   ? evaluateGate(step.gate, playstyle, checked).isSafe
                   : true;
+                const showPonrDot = !done && hasPonr && !gateSafe;
+                const showDarkAeonDot = !done && !showPonrDot && hasDarkAeonGate && !gateSafe;
+                const gateNote = showPonrDot
+                  ? ' · Point of No Return'
+                  : showDarkAeonDot
+                    ? ' · Dark Aeon Gate'
+                    : '';
                 return (
                   <button
                     key={step.id}
                     type="button"
                     onClick={() => handleJumpStripClick(step)}
-                    title={`Stop #${String(step.order).padStart(2, '0')}: ${step.title}`}
-                    className={`rounded border px-2 py-1 font-mono text-[11px] font-bold transition-colors ${
+                    title={`Stop #${String(step.order).padStart(2, '0')}: ${step.title}${gateNote}`}
+                    className={`inline-flex items-center gap-1 rounded border px-2 py-1 font-mono text-[11px] font-semibold transition-colors ${
                       done
-                        ? 'border-teal-700 bg-teal-700 text-white dark:border-cyan-400 dark:bg-cyan-400 dark:text-slate-950'
-                        : hasPonr && !gateSafe
-                          ? 'border-[#be123c] bg-[#be123c] text-white hover:bg-[#9f1239]'
-                          : hasDarkAeonGate && !gateSafe
-                            ? 'border-purple-700 bg-purple-800 text-white hover:bg-purple-900 dark:border-fuchsia-400 dark:bg-purple-900'
-                            : 'ff10-panel text-ink hover:border-cyan-400'
+                        ? 'border-teal-700/40 bg-teal-50 text-teal-900 hover:border-teal-700/70 dark:border-cyan-400/35 dark:bg-cyan-950/55 dark:text-cyan-200 dark:hover:border-cyan-400/70'
+                        : 'ff10-panel text-ink hover:border-cyan-400/70'
                     }`}
                   >
-                    #{String(step.order).padStart(2, '0')}
+                    {showPonrDot && (
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-600 dark:bg-rose-400"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {showDarkAeonDot && (
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-violet-600 dark:bg-violet-300"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>#{String(step.order).padStart(2, '0')}</span>
                   </button>
                 );
               })}
@@ -530,7 +559,7 @@ export function WalkthroughView({
                     gateEval && !gateEval.isSafe
                       ? `Blocked by ${
                           step.gate?.isPermanentPonr
-                            ? 'Permanent PONR Gate'
+                            ? 'Point of No Return Gate'
                             : 'Pre-Advance Safety Gate'
                         } below (${gateEval.remainingIds.length} required ${
                           gateEval.remainingIds.length === 1 ? 'check' : 'checks'
@@ -874,7 +903,7 @@ export function WalkthroughView({
                     <div className="space-y-2 p-3.5">
                       {enemyLoading && !enemyMap && (
                         <p role="status" className="text-xs text-ink-muted">
-                          Loading area Bestiary dossiers...
+                          Loading area Bestiary entries...
                         </p>
                       )}
                       {enemyError && !enemyMap && (

@@ -433,7 +433,7 @@ export function SphereGridEndgameSchematic({
         <g
           role="button"
           tabIndex={0}
-          aria-label={`Stage 7: Penance 12 Million HP and Nemesis 10 Million HP. ${superbossesDone} of 2 defeated. Open Penance Dossier.`}
+          aria-label={`Stage 7: Penance 12 Million HP and Nemesis 10 Million HP. ${superbossesDone} of 2 defeated. Open Penance Strategy.`}
           onClick={() =>
             jump({ view: 'arena', subTab: 'dark-aeons', targetId: 'boss-penance' })
           }

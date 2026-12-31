@@ -1033,7 +1033,7 @@ export function PartyAndOverdrivesView({
                   id="party-pickup-durren-blitz"
                   checked={checked['pickup-durren-blitz'] === true}
                   onToggle={() => onToggleChecked('pickup-durren-blitz')}
-                  monoTag="PRE-SIN PONR"
+                  monoTag="PRE-SIN CUTOFF"
                   label='Recruit Durren at Calm Lands Gorge Bottom (Before Selecting "Sin"!)'
                   badge={<RecoveryBadge status="permanent-missable" compact />}
                   subtitle='Selecting "Sin" on the Fahrenheit Airship permanently removes Durren from Spira! Sign him for at least 1 match if going for True 100%.'

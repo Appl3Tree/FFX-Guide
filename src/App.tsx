@@ -363,7 +363,7 @@ export default function App() {
       : `All ${orderedSteps.length} Pilgrimage Stops Cleared`;
     const nextCutoff = nextGate
       ? `${nextGate.title} (${nextGate.remaining} remaining)`
-      : 'All Pilgrimage PONR Gates Cleared';
+      : 'All Pilgrimage Cutoff Gates Cleared';
     publishTelemetry(currentLabel, nextCutoff);
   }, [currentStep, nextGate, orderedSteps.length, publishTelemetry]);
 
@@ -516,6 +516,38 @@ export default function App() {
             True 100% Total: {true100Summary.completed}/{TOTAL_TRACKABLES}
           </p>
         </div>
+
+        <div className="space-y-1.5 border-t ff10-divider pt-2.5 text-xs">
+          <button
+            type="button"
+            onClick={() =>
+              updatePreferences({
+                namingPlatform:
+                  namingPlatform === 'ps-steam' ? 'xbox-switch' : 'ps-steam',
+              })
+            }
+            className="ff10-btn w-full justify-between py-1.5 text-xs"
+          >
+            <span className="text-ink-muted">Crests:</span>
+            <span className="font-mono font-bold text-ink">
+              {namingPlatform === 'ps-steam' ? 'PS / Steam' : 'Xbox / Switch'}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              updatePreferences({
+                sphereGridMode: sphereGridMode === 'standard' ? 'expert' : 'standard',
+              })
+            }
+            className="ff10-btn w-full justify-between py-1.5 text-xs"
+          >
+            <span className="text-ink-muted">Grid:</span>
+            <span className="font-mono font-bold text-ink">
+              {sphereGridMode === 'standard' ? 'Standard (860)' : 'Expert (805)'}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* 7-View Spira Pilgrimage Ledger */}
@@ -584,39 +616,6 @@ export default function App() {
           </p>
         )}
       </div>
-
-      {/* Live Naming & Grid Quick Toggles */}
-      <div className="ff10-window space-y-2 p-3 text-xs">
-        <button
-          type="button"
-          onClick={() =>
-            updatePreferences({
-              namingPlatform:
-                namingPlatform === 'ps-steam' ? 'xbox-switch' : 'ps-steam',
-            })
-          }
-          className="ff10-btn w-full justify-between text-xs"
-        >
-          <span className="text-ink-muted">Crests:</span>
-          <span className="font-mono font-bold text-ink">
-            {namingPlatform === 'ps-steam' ? 'PS / Steam' : 'Xbox / Switch'}
-          </span>
-        </button>
-        <button
-          type="button"
-          onClick={() =>
-            updatePreferences({
-              sphereGridMode: sphereGridMode === 'standard' ? 'expert' : 'standard',
-            })
-          }
-          className="ff10-btn w-full justify-between text-xs"
-        >
-          <span className="text-ink-muted">Grid:</span>
-          <span className="font-mono font-bold text-ink">
-            {sphereGridMode === 'standard' ? 'Standard (860)' : 'Expert (805)'}
-          </span>
-        </button>
-      </div>
     </div>
   );
 
@@ -664,7 +663,7 @@ export default function App() {
                   <p className="truncate font-display text-sm font-bold tracking-wide text-white sm:text-base">
                     Final Fantasy X HD
                   </p>
-                  <p className="hidden truncate font-mono text-[10px] text-cyan-200 md:block">
+                  <p className="hidden truncate font-mono text-[11px] text-cyan-200 md:block">
                     Spira Pyrefly 100% · {playstyleSummary.completed}/{playstyleSummary.total} (
                     {playstyleSummary.percent}%)
                   </p>

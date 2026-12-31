@@ -68,7 +68,7 @@ function buildCoreSearchDocuments(): readonly SearchDocument[] {
         : undefined,
       subtitle: `${step.actTitle} · ${step.location}`,
       badge: step.gate?.isPermanentPonr
-        ? 'PONR'
+        ? 'Cutoff'
         : step.cloisterName
           ? 'Cloister'
           : undefined,

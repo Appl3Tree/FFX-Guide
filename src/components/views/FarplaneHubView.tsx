@@ -95,7 +95,7 @@ const CRITICAL_WATCH_CARDS: readonly CriticalWatchCard[] = [
     cutoff: 'Speak to Wantz on Mt. Gagazet (Stop 17) & hire Durren before "Sin" (Stop 19)',
     ids: ['pickup-wantz-gagazet', 'pickup-durren-blitz'],
     target: { view: 'walkthrough', targetId: 'step-17' },
-    ctaLabel: 'Jump to Stop 17 PONR',
+    ctaLabel: 'Jump to Stop 17 Cutoff',
   },
   {
     id: 'watch-cloister-anima',
@@ -265,7 +265,7 @@ export function FarplaneHubView({
     <div className="space-y-5">
       {/* Hero Spira Pyrefly Command Window */}
       <section className="ff10-window overflow-hidden">
-        <div className="ff10-window-header px-5 py-4">
+        <div className="ff10-window-header ff10-window-header-hero px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <PyreflySphereCrest className="h-14 w-14 shrink-0" />
@@ -363,7 +363,7 @@ export function FarplaneHubView({
                     {nextPonrGate.gate.isPermanentPonr ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#be123c] px-2.5 py-0.5 text-xs font-bold text-white">
                         <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>NEXT PERMANENT PONR</span>
+                        <span>Next Point of No Return</span>
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-800 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-amber-300 dark:text-slate-950">
