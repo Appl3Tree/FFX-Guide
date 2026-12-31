@@ -289,11 +289,10 @@ export function WalkthroughView({
             <Compass className="h-5 w-5 text-cyan-300" aria-hidden="true" />
             <div>
               <h1 className="font-display text-xl font-bold text-white">
-                Act 1–3 Chronological Pilgrimage Walkthrough (26 Stops)
+                Walkthrough (26 Stops)
               </h1>
               <p className="text-xs text-sky-100">
-                Zero-missable route with all 6 Cloisters of Trials, inline shops, boss tactics,
-                area encounters &amp; 10 Point of No Return / Dark Aeon Gates
+                Follow the story in order, find useful gear, and check what to do before you leave each area.
               </p>
             </div>
           </div>
@@ -349,20 +348,16 @@ export function WalkthroughView({
               <span
                 role="status"
                 className="ff10-pill recovery-revisitable inline-flex items-center gap-1"
-                title="Screen Wake Lock is active while Focus Mode is on"
+                title="The screen stays awake while Focus Mode is on"
               >
                 <Sun className="h-3 w-3" aria-hidden="true" />
                 <span>Screen Awake</span>
               </span>
             )}
 
-            {focusMode && wakeLock.status === 'error' && wakeLock.error && (
-              <span
-                role="status"
-                className="ff10-pill ff10-pill-celestial"
-                title={wakeLock.error}
-              >
-                Wake Lock Unavailable
+            {focusMode && wakeLock.status === 'error' && (
+              <span role="status" className="ff10-pill ff10-pill-celestial">
+                Can’t Keep the Screen Awake
               </span>
             )}
 
@@ -413,7 +408,7 @@ export function WalkthroughView({
                     className="h-2 w-2 rounded-full bg-violet-600 dark:bg-violet-300"
                     aria-hidden="true"
                   />
-                  <span>Dark Aeon Gate</span>
+                  <span>Harder to Get Later</span>
                 </span>
               </div>
               <span>Click any # to jump</span>
@@ -431,7 +426,7 @@ export function WalkthroughView({
                 const gateNote = showPonrDot
                   ? ' · Point of No Return'
                   : showDarkAeonDot
-                    ? ' · Dark Aeon Gate'
+                    ? ' · Harder to Get Later'
                     : '';
                 return (
                   <button
@@ -495,6 +490,9 @@ export function WalkthroughView({
             .map((id) => ACHIEVEMENT_BY_ID.get(id))
             .filter((a): a is NonNullable<typeof a> => Boolean(a));
           const linkedEnemyIds = step.linkedEnemyIds ?? [];
+          const canSteal = step.order === 1 || step.order >= 8;
+          const canCapture = step.order >= 16;
+          const isAirshipRoute = step.act === 'act-3';
           const gateEval = step.gate
             ? evaluateGate(step.gate, playstyle, checked)
             : undefined;
@@ -557,13 +555,9 @@ export function WalkthroughView({
                   }
                   disabledReason={
                     gateEval && !gateEval.isSafe
-                      ? `Blocked by ${
-                          step.gate?.isPermanentPonr
-                            ? 'Point of No Return Gate'
-                            : 'Pre-Advance Safety Gate'
-                        } below (${gateEval.remainingIds.length} required ${
-                          gateEval.remainingIds.length === 1 ? 'check' : 'checks'
-                        } remaining).`
+                      ? `Check the ${gateEval.remainingIds.length} remaining ${
+                          gateEval.remainingIds.length === 1 ? 'item' : 'items'
+                        } under “Before You Advance” first.`
                       : undefined
                   }
                   onToggle={() => handleToggleStepComplete(step)}
@@ -591,7 +585,7 @@ export function WalkthroughView({
                 {/* Step-by-Step Directions */}
                 <div className="ff10-panel-muted space-y-2 p-3.5">
                   <h3 className="font-display text-sm font-bold uppercase tracking-wide text-aqua">
-                    Step-by-Step Route Directions
+                    What to Do
                   </h3>
                   <ol className="list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-ink-secondary">
                     {step.directions.map((dir, i) => (
@@ -600,7 +594,7 @@ export function WalkthroughView({
                   </ol>
                   {step.editionNote && (
                     <p className="mt-2 rounded border border-sky-800/35 bg-sky-500/10 px-3 py-2 text-xs text-ink dark:border-cyan-300/35">
-                      <strong className="font-semibold">Version Note:</strong>{' '}
+                      <strong className="font-semibold">Edition Note:</strong>{' '}
                       {step.editionNote}
                     </p>
                   )}
@@ -631,7 +625,7 @@ export function WalkthroughView({
                           checked={checked[cloisterPickup.id] === true}
                           onToggle={() => onToggleChecked(cloisterPickup.id)}
                           compact
-                          monoTag="ANIMA STATUE"
+                          monoTag="TRIAL TREASURE"
                           label={cloisterPickup.label}
                           badge={
                             <RecoveryBadge
@@ -656,7 +650,7 @@ export function WalkthroughView({
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="font-display text-sm font-bold uppercase tracking-wide text-ink">
-                        Route Pickups &amp; Missables ({pickupsCleared}/{step.pickups.length})
+                        Items &amp; Things to Do ({pickupsCleared}/{step.pickups.length})
                       </h3>
                     </div>
                     <div className="grid gap-2 md:grid-cols-2">
@@ -786,7 +780,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <Swords className="h-4 w-4 text-ponr" aria-hidden="true" />
                         <span>
-                          Boss Tactics, Steals &amp; Overkill ({step.bosses.length})
+                          Boss Stats &amp; Tips ({step.bosses.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -836,7 +830,7 @@ export function WalkthroughView({
                                 {boss.recommendedParty}
                               </p>
                             )}
-                            {boss.steal && (
+                            {canSteal && boss.id !== 'boss-extractor' && boss.steal && (
                               <p className="text-ink-secondary">
                                 <strong className="text-aqua">Steal:</strong>{' '}
                                 {boss.steal}
@@ -851,7 +845,7 @@ export function WalkthroughView({
                             {boss.ronsoRages && boss.ronsoRages.length > 0 && (
                               <p className="text-ink-secondary sm:col-span-2">
                                 <strong className="text-pyrefly">
-                                  Lancet Ronso Rages:
+                                  Ronso Rages to Learn:
                                 </strong>{' '}
                                 {boss.ronsoRages.join(', ')}
                               </p>
@@ -892,7 +886,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <BookOpen className="h-4 w-4 text-aqua" aria-hidden="true" />
                         <span>
-                          Stop Area Enemies &amp; Encounters ({linkedEnemyIds.length})
+                          Enemies in This Area ({linkedEnemyIds.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -903,7 +897,7 @@ export function WalkthroughView({
                     <div className="space-y-2 p-3.5">
                       {enemyLoading && !enemyMap && (
                         <p role="status" className="text-xs text-ink-muted">
-                          Loading area Bestiary entries...
+                          Loading enemies…
                         </p>
                       )}
                       {enemyError && !enemyMap && (
@@ -912,7 +906,7 @@ export function WalkthroughView({
                           className="ff10-ponr-card flex flex-wrap items-center justify-between gap-2 p-3 text-xs"
                         >
                           <span>
-                            Unable to load Bestiary encounter data right now.
+                            Couldn’t load the enemy list.
                           </span>
                           <button
                             type="button"
@@ -930,8 +924,13 @@ export function WalkthroughView({
                             const enemy = enemyMap.get(eid);
                             if (!enemy) return null;
                             const safeName = enemy.spoilerSafeName ?? enemy.name;
-                            const safeTactics =
-                              enemy.spoilerSafeTactics ?? enemy.tactics;
+                            // The Bestiary combines Belgemine’s first Ifrit duel with later fights.
+                            const isMiihenIfrit = step.order === 5 && enemy.id === 'boss-aeon-ifrit';
+                            const hp = isMiihenIfrit ? '3,500' : enemy.hp;
+                            const drop = isMiihenIfrit ? 'Echo Ring (win) or Seeker’s Ring (loss)' : enemy.drop;
+                            const safeTactics = isAirshipRoute
+                              ? enemy.spoilerSafeTactics ?? enemy.tactics
+                              : undefined;
                             return (
                               <div
                                 key={enemy.id}
@@ -951,7 +950,7 @@ export function WalkthroughView({
                                       />
                                     </span>
                                     <span className="font-mono text-[11px] font-bold text-aqua">
-                                      HP {enemy.hp}
+                                      HP {hp}
                                       {enemy.mp ? ` · MP ${enemy.mp}` : ''}
                                     </span>
                                   </div>
@@ -960,7 +959,7 @@ export function WalkthroughView({
                                       <span className="ff10-pill ff10-pill-sphere font-mono">
                                         AP {enemy.ap.toLocaleString()}
                                         {enemy.overkillAp
-                                          ? ` / OK ${enemy.overkillAp.toLocaleString()}`
+                                          ? ` / ${enemy.overkillAp.toLocaleString()} on Overkill`
                                           : ''}
                                       </span>
                                     )}
@@ -969,14 +968,14 @@ export function WalkthroughView({
                                         {enemy.gil.toLocaleString()} Gil
                                       </span>
                                     )}
-                                    {enemy.captureRegion && (
+                                    {canCapture && enemy.captureRegion && (
                                       <span className="ff10-pill ff10-pill-aqua">
                                         Capture: {enemy.captureRegion}
                                       </span>
                                     )}
-                                    {enemy.ronsoRage && (
+                                    {step.order >= 3 && enemy.ronsoRage && (
                                       <span className="ff10-pill ff10-pill-celestial">
-                                        Rage: {enemy.ronsoRage}
+                                        Ronso Rage: {enemy.ronsoRage}
                                       </span>
                                     )}
                                   </div>
@@ -992,19 +991,19 @@ export function WalkthroughView({
                                       {enemy.resistances}
                                     </p>
                                   )}
-                                  {enemy.drop && (
+                                  {drop && (
                                     <p className="text-ink-secondary">
                                       <strong className="text-ink">Drop:</strong>{' '}
-                                      {enemy.drop}
+                                      {drop}
                                     </p>
                                   )}
-                                  {enemy.steal && (
+                                  {canSteal && enemy.id !== 'boss-extractor' && enemy.steal && (
                                     <p className="text-ink-secondary">
                                       <strong className="text-ink">Steal:</strong>{' '}
                                       {enemy.steal}
                                     </p>
                                   )}
-                                  {enemy.bribe && (
+                                  {isAirshipRoute && enemy.bribe && (
                                     <p className="text-ink-secondary">
                                       <strong className="text-pyrefly">Bribe:</strong>{' '}
                                       {enemy.bribe}
@@ -1056,7 +1055,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <ShieldAlert className="h-4 w-4 text-pyrefly" aria-hidden="true" />
                         <span>
-                          Stop Al Bhed Primers ({linkedPrimers.length})
+                          Al Bhed Primers ({linkedPrimers.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -1119,7 +1118,7 @@ export function WalkthroughView({
                     <summary>
                       <span className="flex items-center gap-2">
                         <Sparkles className="h-4 w-4 text-aqua" aria-hidden="true" />
-                        <span>Stop Jecht Spheres ({linkedJechts.length})</span>
+                        <span>Jecht Spheres ({linkedJechts.length})</span>
                       </span>
                       <ChevronDown
                         className="ff10-details-chevron h-4 w-4 shrink-0"
@@ -1148,7 +1147,7 @@ export function WalkthroughView({
                                   <span>
                                     <strong>{sphere.location}:</strong>{' '}
                                     {sphere.exactSpot}
-                                    {sphere.darkAeonWarning && (
+                                    {isAirshipRoute && sphere.darkAeonWarning && (
                                       <> — {sphere.darkAeonWarning}</>
                                     )}
                                   </span>
@@ -1182,7 +1181,7 @@ export function WalkthroughView({
                     <summary>
                       <span className="flex items-center gap-2">
                         <Trophy className="h-4 w-4 text-pyrefly" aria-hidden="true" />
-                        <span>Stop Trophies ({linkedAchievements.length})</span>
+                        <span>Trophies at This Stop ({linkedAchievements.length})</span>
                       </span>
                       <ChevronDown
                         className="ff10-details-chevron h-4 w-4 shrink-0"

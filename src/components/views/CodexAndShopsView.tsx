@@ -1328,7 +1328,7 @@ export function CodexAndShopsView({
                     <th className="py-2 pr-2">Slot</th>
                     <th className="py-2 pr-3">Customize Cost</th>
                     <th className="py-2 pr-3">Base Value</th>
-                    <th className="py-2">Verified Effect</th>
+                    <th className="py-2">Effect</th>
                   </tr>
                 </thead>
                 <tbody>

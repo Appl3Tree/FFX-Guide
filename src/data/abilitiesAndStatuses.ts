@@ -678,7 +678,7 @@ export const SPHERE_GRID_ABILITIES: readonly SphereGridAbilityEntry[] = [
     rank: 3,
     stdGrid: 'Rikku',
     edition: 'all',
-    effect: 'Deals special non-elemental damage equal to Gil spent / 10 (ignores Protect/Shell; capped at 9,999 unless BDL).',
+    effect: 'Deals special non-elemental damage equal to Gil spent / 10 (ignores Protect/Shell; capped at 9,999 unless Break Damage Limit).',
   },
   {
     id: 'ab-threaten',
@@ -823,8 +823,7 @@ export const SPHERE_GRID_ABILITIES: readonly SphereGridAbilityEntry[] = [
     edition: 'all',
     aeonTeachItem: 'Ability Sphere',
     aeonTeachQty: 10,
-    aeonDefaults: 'Disputed: Bahamut (tempest_storm34) vs. None (FF Wiki)',
-    effect: 'Reveals enemy HP, elemental affinities, status immunities, and tactical tip; applies Scan flag.',
+    effect: 'Shows an enemy’s HP, elemental strengths and weaknesses, status immunities, and a battle tip. It also marks the enemy as scanned.',
   },
   {
     id: 'ab-nulblaze',
@@ -1298,7 +1297,7 @@ export const SPHERE_GRID_ABILITIES: readonly SphereGridAbilityEntry[] = [
     aeonTeachItem: 'Farplane Shadow',
     aeonTeachQty: 30,
     aeonDefaults: 'Anima, Mindy (AI)',
-    effect: 'Attempts Instant KO on one target (fails vs. Zombie; base rate reported as 80% on FF Wiki vs. 100% in bover_87).',
+    effect: 'Attempts to instantly knock out one target. It doesn’t work on a target with Zombie.',
   },
   {
     id: 'ab-drain',
@@ -1433,7 +1432,7 @@ export const AEON_UNIQUE_ABILITIES: readonly AeonUniqueAbilityEntry[] = [
     overdriveName: 'Oblivion',
     overdriveRank: 8,
     koRecoveryBattles: 24,
-    effect: 'High-power non-elemental magic attack with Instant KO check (Rank 6 per Ultimania/Terence; innate BDL).',
+    effect: 'Deals heavy non-elemental magic damage and can knock out the target instantly. It can exceed 9,999 damage.',
   },
   {
     id: 'aeon-u-cindy',
@@ -1672,7 +1671,7 @@ export const STATUS_EFFECTS: readonly StatusEffectEntry[] = [
     id: 'st-silence',
     name: 'Silence',
     polarity: 'negative',
-    effect: 'Locks White Magic and Black Magic commands (Overdrives unaffected; Summon interaction disputed between FF Wiki and bover_87).',
+    effect: 'Blocks White Magic and Black Magic commands. You can still use Overdrives.',
     cure: 'Echo Screen, Esuna, Remedy, Al Bhed Potion, or KO.',
     ribbonBlocked: true,
     notes: 'Blocked by Silenceproof and Ribbon.',

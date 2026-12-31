@@ -11,27 +11,27 @@ const RECOVERY_CONFIG: Record<
   { label: string; shortLabel: string; hint: string; className: string }
 > = {
   'permanent-missable': {
-    label: 'Permanent Missable',
+    label: 'Permanently Missable',
     shortLabel: 'Missable',
-    hint: 'Locked out forever after its one-time area (Al Bhed Home, Bevelle, Wantz on Mt. Gagazet, Durren before Sin, or single-fight drop) closes.',
+    hint: 'You can’t get this on the same save once you pass its cutoff.',
     className: 'recovery-permanent-missable',
   },
   'dark-aeon-gated': {
-    label: 'Dark Aeon Gate',
-    shortLabel: 'Dark Aeon',
-    hint: 'Not permanently lost, but returning later in HD Remaster forces you to defeat a superboss (Dark Valefor, Dark Shiva, or Dark Bahamut) blocking the entrance.',
+    label: 'Harder to Get Later',
+    shortLabel: 'Get It Now',
+    hint: 'You can return later, but it may be much harder to reach.',
     className: 'recovery-dark-aeon-gated',
   },
   revisitable: {
     label: 'Revisitable',
     shortLabel: 'Revisitable',
-    hint: 'Accessible cleanly via the Fahrenheit Airship right up to the final Inside Sin point of no return.',
+    hint: 'You can come back for this later.',
     className: 'recovery-revisitable',
   },
   automatic: {
-    label: 'Story / Automatic',
+    label: 'Part of the Story',
     shortLabel: 'Automatic',
-    hint: 'Awarded automatically through mandatory pilgrimage story progression.',
+    hint: 'You get this by playing through the story.',
     className: 'recovery-automatic',
   },
 };

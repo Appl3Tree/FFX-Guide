@@ -286,7 +286,7 @@ export function SphereGridEndgameSchematic({
             Stoic Attacker + 2× Comrade Allies
           </text>
           <text x="518" y="154" fontSize="10" className="svg-sublabel">
-            Auto-Phoenix · Low Max HP (No BHPL)
+            Auto-Phoenix · No Break HP Limit
           </text>
           <line x1="518" y1="170" x2="714" y2="170" strokeWidth="1" className="svg-accent-stroke" />
           <text x="518" y="191" fontSize="11" className="svg-label">

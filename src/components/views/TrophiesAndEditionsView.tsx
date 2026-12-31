@@ -47,7 +47,7 @@ type GradeFilter = 'all' | AchievementGrade;
 
 const TABS: readonly { readonly id: TrophyTab; readonly label: string }[] = [
   { id: 'trophies', label: '34 Trophies & Achievements' },
-  { id: 'editions', label: 'Platform Matrix & PC Boosters' },
+  { id: 'editions', label: 'Platform Differences & PC Boosters' },
 ];
 
 const SPOILER_TROPHY_IDS = new Set([
@@ -65,7 +65,7 @@ const PC_BOOSTERS: readonly {
   {
     key: 'F1',
     name: 'Game Speed (2× / 4× Turbo)',
-    effect: 'Accelerates world traversal, battles, and Arena farming loops.',
+    effect: 'Speeds up travel, battles, and repeated Arena fights.',
     achievementSafe: '100% Steam Achievement-Safe',
   },
   {
@@ -77,7 +77,7 @@ const PC_BOOSTERS: readonly {
   {
     key: 'F3',
     name: 'Encounter Rate (Normal / More / Off)',
-    effect: 'Boosts spawns for 102 Captures or disables encounters cleanly.',
+    effect: 'Makes random battles more frequent for capturing all 102 fiends, or turns them off.',
     achievementSafe: '100% Steam Achievement-Safe',
   },
   {
@@ -89,14 +89,13 @@ const PC_BOOSTERS: readonly {
   {
     key: 'F5',
     name: 'Hide / Toggle HUD',
-    effect: 'Hides on-screen interface overlays for clean screenshots.',
+    effect: 'Hides the on-screen menus and gauges for screenshots.',
     achievementSafe: '100% Steam Achievement-Safe',
   },
   {
     key: 'ESC Menu',
-    name: 'Parameter Tools (Max Gil / Max Items / All Skills)',
-    effect:
-      'Optional PC Remaster utility menu — confirmed NOT to disable Steam achievements.',
+    name: 'Max Gil / Max Items / All Skills',
+    effect: 'These options are in the PC pause menu. Using them still lets you earn Steam achievements.',
     achievementSafe: '100% Steam Achievement-Safe',
   },
 ];
@@ -238,7 +237,7 @@ export function TrophiesAndEditionsView({
             <Trophy className="h-5 w-5 text-amber-300" aria-hidden="true" />
             <div>
               <h1 className="font-display text-xl font-bold text-white">
-                34 Trophies, Platform Matrix &amp; PC Boosters
+                34 Trophies, Platform Differences &amp; PC Boosters
               </h1>
               <p className="text-xs text-sky-100">
                 PS3/PS4/PS5/Vita &amp; Steam (34: {gradeCounts.platinum}P /{' '}
@@ -256,7 +255,7 @@ export function TrophiesAndEditionsView({
         <div className="p-4">
           <div
             role="tablist"
-            aria-label="Trophies and Platform Matrix sections"
+            aria-label="Trophies and platform differences"
             className="flex flex-wrap gap-2"
           >
             {TABS.map((tab, idx) => {

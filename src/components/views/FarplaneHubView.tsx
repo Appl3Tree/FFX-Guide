@@ -83,8 +83,8 @@ interface CriticalWatchCard {
 const CRITICAL_WATCH_CARDS: readonly CriticalWatchCard[] = [
   {
     id: 'watch-permanent-primers',
-    title: '4 Permanent Primers (XIX–XXII)',
-    cutoff: 'Al Bhed Home (Stop 13) & Bevelle Temple (Stop 14) — 1-Time Areas!',
+    title: '4 Easily Missed Primers (XIX–XXII)',
+    cutoff: 'Pick them up at Al Bhed Home (Stop 13) and Bevelle Temple (Stop 14). You can’t go back later.',
     ids: ['primer-19', 'primer-20', 'primer-21', 'primer-22'],
     target: { view: 'party', subTab: 'primers', targetId: 'primer-19' },
     ctaLabel: 'Open 26 Al Bhed Primers',
@@ -92,15 +92,15 @@ const CRITICAL_WATCH_CARDS: readonly CriticalWatchCard[] = [
   {
     id: 'watch-wantz-durren',
     title: 'Wantz & Durren Cutoffs',
-    cutoff: 'Speak to Wantz on Mt. Gagazet (Stop 17) & hire Durren before "Sin" (Stop 19)',
+    cutoff: 'Talk to Wantz on Mt. Gagazet (Stop 17). Hire Durren before choosing "Sin" (Stop 19).',
     ids: ['pickup-wantz-gagazet', 'pickup-durren-blitz'],
     target: { view: 'walkthrough', targetId: 'step-17' },
     ctaLabel: 'Jump to Stop 17 Cutoff',
   },
   {
     id: 'watch-cloister-anima',
-    title: '6 Cloister Destruction Spheres → Anima',
-    cutoff: 'Missing Besaid or Macalania on Visit 1 triggers Dark Valefor / Dark Shiva!',
+    title: '6 Hidden Temple Treasures',
+    cutoff: 'Open the hidden chests at Besaid and Macalania on your first visit. Returning is harder later.',
     ids: [
       'cloister-besaid',
       'cloister-kilika',
@@ -110,15 +110,15 @@ const CRITICAL_WATCH_CARDS: readonly CriticalWatchCard[] = [
       'cloister-zanarkand',
     ],
     target: { view: 'celestials', subTab: 'aeons', targetId: 'aeon-anima' },
-    ctaLabel: 'Open Anima & 8 Aeons',
+    ctaLabel: 'See All Six Treasures',
   },
   {
     id: 'watch-dark-aeon-guards',
-    title: 'Dark Aeon Backtrack Guards',
-    cutoff: 'Sun Crest (Dark Bahamut), Valefor Energy Blast & Besaid Jecht Sphere (Dark Valefor)',
+    title: 'Pick Up Before Leaving',
+    cutoff: 'Look for Energy Blast and the Jecht Sphere at Besaid, and take the back stairs for the Sun Crest in The Beyond.',
     ids: ['crest-sun', 'pickup-valefor-energy-blast', 'jecht-02'],
     target: { view: 'walkthrough', targetId: 'step-18' },
-    ctaLabel: 'Jump to Sun Crest Trap',
+    ctaLabel: 'Go to the Sun Crest',
   },
 ];
 
@@ -368,7 +368,7 @@ export function FarplaneHubView({
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-800 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-amber-300 dark:text-slate-950">
                         <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>NEXT DARK AEON / GUARD GATE</span>
+                        <span>Next Cutoff</span>
                       </span>
                     )}
                     <span className="font-mono text-xs font-bold text-ink">
@@ -396,7 +396,7 @@ export function FarplaneHubView({
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t ff10-divider pt-3">
                   <span className="font-mono text-xs text-ink-secondary">
                     {nextPonrGate.evalRes.completedIds.length}/
-                    {nextPonrGate.evalRes.totalScoped} gate checks cleared
+                    {nextPonrGate.evalRes.totalScoped} items checked
                   </span>
                   <button
                     type="button"
@@ -408,7 +408,7 @@ export function FarplaneHubView({
                     }
                     className="ff10-btn-danger py-1.5 text-xs"
                   >
-                    <span>Inspect Gate</span>
+                    <span>See What to Do</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
@@ -418,14 +418,13 @@ export function FarplaneHubView({
                 <div className="space-y-1.5">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-700 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-cyan-400 dark:text-slate-950">
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>ALL 10 GUARD GATES CLEARED</span>
+                    <span>All 10 Cutoffs Clear</span>
                   </span>
                   <h2 className="font-display text-lg font-bold text-ink">
-                    Zero Permanent Missables &amp; Zero Dark Aeon Traps Remaining
+                    Nothing Left to Check Before Moving On
                   </h2>
                   <p className="text-xs leading-relaxed text-ink-secondary">
-                    Every one-time Al Bhed Primer, Wantz &amp; Durren flag, Cloister Destruction
-                    Sphere, Sun Crest chest, and Dark Aeon guard check is safely secured.
+                    You’ve checked every cutoff for the playstyle you chose.
                   </p>
                 </div>
               </div>
@@ -520,8 +519,8 @@ export function FarplaneHubView({
                     Crest &amp; Sigil Naming Edition
                   </h2>
                   <p className="text-xs text-ink-secondary">
-                    5 of 7 Heroes swap Roman vs. Wu Xing planet names between PS/Steam and
-                    Xbox/Switch!
+                    Five characters’ crests and sigils have different names on PlayStation and Steam
+                    than on Xbox and Switch. Pick your platform to match the names in your game.
                   </p>
                 </div>
                 <span className="ff10-pill ff10-pill-celestial">
@@ -540,7 +539,7 @@ export function FarplaneHubView({
                       : 'ff10-btn py-1.5 text-xs'
                   }
                 >
-                  PS / Steam (Roman: Jupiter · Venus · Saturn · Mars · Mercury)
+                  PlayStation / Steam
                 </button>
                 <button
                   type="button"
@@ -552,7 +551,7 @@ export function FarplaneHubView({
                       : 'ff10-btn py-1.5 text-xs'
                   }
                 >
-                  Xbox / Switch (Wu Xing: Mercury · Mars · Jupiter · Saturn · Venus)
+                  Xbox / Switch
                 </button>
               </div>
 
@@ -573,7 +572,7 @@ export function FarplaneHubView({
                     Sphere Grid Selection
                   </h2>
                   <p className="text-xs text-ink-secondary">
-                    Syncs node counts across the Sphere Grid schematic and stat-maxing tables.
+                    Choose the board you picked when you started the game.
                   </p>
                 </div>
                 <span className="ff10-pill ff10-pill-aqua">
@@ -624,11 +623,11 @@ export function FarplaneHubView({
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-rose-300" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold text-white">
-              Critical Missable &amp; Dark Aeon Watchlist
+              Important Missables
             </h2>
           </div>
           <span className="font-mono text-xs text-cyan-200">
-            Live Quick-Check Controls
+            What to Check Off
           </span>
         </div>
 
@@ -696,11 +695,11 @@ export function FarplaneHubView({
           <div className="flex items-center gap-2">
             <Compass className="h-5 w-5 text-cyan-300" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold text-white">
-              Pilgrimage Route &amp; 10 Cutoff / Dark Aeon Gates
+              Walkthrough Map &amp; 10 Cutoffs
             </h2>
           </div>
           <span className="font-mono text-xs text-cyan-200">
-            Click any Act or Gate card to jump straight to that Walkthrough stop
+            Choose a card to jump to the walkthrough.
           </span>
         </div>
         <div className="p-4">
@@ -733,8 +732,8 @@ export function FarplaneHubView({
               </span>
             </div>
             <p className="text-xs leading-relaxed text-ink-secondary">
-              26 chronological stops across Acts 1–3 with Focus Mode, all 6 Cloisters of Trials,
-              inline shops, boss tactics, and 10 missable &amp; Dark Aeon gates.
+              Follow all 26 stops in order, with puzzles, shop tips, boss fights, and 10 cutoffs
+              to watch for. Use Focus Mode to read one stop at a time.
             </p>
           </div>
           <progress
@@ -754,15 +753,15 @@ export function FarplaneHubView({
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-display text-base font-bold text-ink">
                 <Sparkles className="h-4 w-4 text-pyrefly" aria-hidden="true" />
-                <span>Celestials, Aeons &amp; Grid</span>
+                <span>Weapons, Aeons &amp; Sphere Grid</span>
               </span>
               <span className="font-mono text-xs font-bold text-pyrefly">
                 {sectionStats.celestialsDone}/7 · {sectionStats.aeonsDone}/8
               </span>
             </div>
             <p className="text-xs leading-relaxed text-ink-secondary">
-              Celestial Mirror quest, 7 Celestial Weapons with live Roman/Wu Xing Crest &amp; Sigil
-              names, 8 Aeons &amp; Yojimbo Zanmato math, plus Don Tonberry AP &amp; stat-maxing.
+              Find all 7 special weapons and 8 aeons, learn their abilities, and plan how to
+              raise your party’s stats.
             </p>
           </div>
           <progress
@@ -811,15 +810,15 @@ export function FarplaneHubView({
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-display text-base font-bold text-ink">
                 <Swords className="h-4 w-4 text-ponr" aria-hidden="true" />
-                <span>Arena, Dark Aeons &amp; Penance</span>
+                <span>Arena &amp; Endgame</span>
               </span>
               <span className="font-mono text-xs font-bold text-aqua">
                 {sectionStats.capturesDone}/13 · {sectionStats.darkDone}/8
               </span>
             </div>
             <p className="text-xs leading-relaxed text-ink-secondary">
-              102 fiend captures across 13 regions, {sectionStats.arenaDone}/35 Arena Creations,
-              all 8 Dark Aeon strategies, and Penance ({sectionStats.penanceDone ? 'Defeated' : '12M HP'}).
+              Catch 102 fiends across 13 regions and find strategies for the toughest optional fights.
+              Arena fights cleared: {sectionStats.arenaDone}/35.
             </p>
           </div>
           <progress
@@ -892,7 +891,7 @@ export function FarplaneHubView({
           <div className="flex items-center gap-2">
             <StickyNote className="h-4 w-4 text-amber-300" aria-hidden="true" />
             <h2 className="font-display text-base font-bold text-white">
-              Pilgrimage Scratchpad Notes
+              Your Notes
             </h2>
           </div>
           <span className="font-mono text-xs text-cyan-200">
@@ -909,7 +908,7 @@ export function FarplaneHubView({
             maxLength={MAX_NOTES_LENGTH}
             value={notes}
             onChange={(e) => onUpdateNotes(e.target.value)}
-            placeholder="Track O’aka donations, current Lightning Dodge streak, remaining region captures, or Blitzball contract turns..."
+            placeholder="What do you want to remember for your next session?"
             className="ff10-input resize-y font-sans text-sm"
           />
         </div>

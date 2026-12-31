@@ -52,12 +52,6 @@ export function PreCutoffGateCard({
   const labelFor = (id: string) =>
     resolveLabel ? resolveLabel(id, spoilerSafe) : id.replace(/[-_]+/g, ' ');
 
-  const shellClass = safeToAdvance
-    ? 'ff10-gate-safe'
-    : gate.isPermanentPonr
-      ? 'ff10-ponr-card ff10-gate-ponr'
-      : 'ff10-gate-pending';
-
   const accessibleGateTitle = resolveSpoilerText(
     gate.title,
     gate.spoilerTitle,
@@ -67,8 +61,14 @@ export function PreCutoffGateCard({
 
   return (
     <section
-      aria-label={`Before you advance gate: ${accessibleGateTitle}`}
-      className={`rounded-lg p-3.5 transition-colors ${shellClass}`}
+      aria-label={`Before you advance: ${accessibleGateTitle}`}
+      className={`rounded-lg p-3.5 transition-colors ${
+        safeToAdvance
+          ? 'ff10-gate-safe'
+          : gate.isPermanentPonr
+            ? 'ff10-ponr-card ff10-gate-ponr'
+            : 'ff10-gate-pending'
+      }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
@@ -130,7 +130,7 @@ export function PreCutoffGateCard({
       {completedIds.length > 0 && (
         <details className="ff10-details mt-3">
           <summary>
-            <span>Completed Gate Checks ({completedIds.length}) — click to review or undo</span>
+            <span>Completed Items ({completedIds.length})</span>
             <ChevronDown className="ff10-details-chevron h-4 w-4 shrink-0" aria-hidden="true" />
           </summary>
           <div className="space-y-1.5 p-2.5">

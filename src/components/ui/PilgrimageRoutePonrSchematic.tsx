@@ -39,21 +39,21 @@ const GATE_CARD_META: readonly GateCardMeta[] = [
     actTag: 'A1 · #10',
     safeTitle: 'Besaid Backtrack',
     line1: 'Jecht Sphere #2',
-    line2: 'Before Dark Valefor!',
+    line2: 'Return Before the Lake',
   },
   {
     stepId: 'step-11',
     actTag: 'A1 · #11',
     safeTitle: 'Macalania Cloister',
     line1: 'Cloister #4 · Shiva',
-    line2: 'Before Dark Shiva!',
+    line2: 'Open the First-Visit Chest',
   },
   {
     stepId: 'step-13',
     actTag: 'A2 · #13',
     safeTitle: 'Al Bhed Home',
     line1: 'Primers XIX, XX, XXI',
-    line2: '1-Time Area Forever!',
+    line2: 'You Can’t Return',
   },
   {
     stepId: 'step-14',
@@ -75,7 +75,7 @@ const GATE_CARD_META: readonly GateCardMeta[] = [
     safeTitle: 'Zanarkand Beyond',
     spoilerTitle: 'Yunalesca Room',
     line1: 'Tidus Sun Crest Chest',
-    line2: 'Before Dark Bahamut!',
+    line2: 'Use the Back Stairs',
   },
   {
     stepId: 'step-19',
@@ -87,8 +87,9 @@ const GATE_CARD_META: readonly GateCardMeta[] = [
   {
     stepId: 'step-25',
     actTag: 'A3 · #25',
-    safeTitle: 'Pre-Penance Gate',
-    line1: '8 Dark Aeon Groups',
+    safeTitle: 'Last Optional Fight',
+    spoilerTitle: 'Before Penance',
+    line1: 'Defeat All 8 Groups',
     line2: 'Master Sphere Cutoff',
   },
 ];
@@ -172,7 +173,7 @@ export function PilgrimageRoutePonrSchematic({
         viewBox="0 0 980 430"
         className="h-auto w-full min-w-[700px] select-none"
         role="group"
-        aria-label={`Final Fantasy X Act 1 to Act 3 pilgrimage route and 10 Point of No Return and Dark Aeon guard gates. ${clearedGates} of 10 gates cleared.`}
+        aria-label={`Final Fantasy X walkthrough and cutoff map. ${clearedGates} of 10 cutoffs cleared.`}
       >
         {/* Outer Schematic Plate */}
         <rect
@@ -196,7 +197,7 @@ export function PilgrimageRoutePonrSchematic({
           className="svg-bg-inner"
         />
         <text x="32" y="41" fontSize="14.5" className="svg-title">
-          SPIRA PILGRIMAGE ROUTE &amp; 10 CUTOFF / DARK AEON GATES
+          SPIRA WALKTHROUGH &amp; 10 CUTOFFS
         </text>
         <rect
           x="756"
@@ -288,7 +289,7 @@ export function PilgrimageRoutePonrSchematic({
                 {band.title}
               </text>
               <text x={band.x + 14} y="109" fontSize="11" className="svg-sublabel">
-                {band.range} · {band.gateCount} Guard Gates
+                {band.range} · {band.gateCount} Cutoffs
               </text>
               <text
                 x={band.x + 286}
@@ -303,24 +304,11 @@ export function PilgrimageRoutePonrSchematic({
           );
         })}
 
-        {/* 10 PONR / Dark Aeon Guard Cards (5 Columns x 2 Rows) */}
         {cardRows.map((card, idx) => {
           const col = idx % 5;
           const row = Math.floor(idx / 5);
           const x = 18 + col * 191;
           const y = 142 + row * 138;
-          const cardClass = card.isSafe
-            ? 'svg-card-done'
-            : card.isPermanentPonr
-              ? 'svg-card-ponr'
-              : card.isDarkAeonGated
-                ? 'svg-card-dark-aeon'
-                : 'svg-card';
-          const pillClass = card.isSafe
-            ? 'svg-aqua-badge'
-            : card.isPermanentPonr
-              ? 'svg-ponr-badge'
-              : 'svg-pyrefly-badge';
           const pillTextClass = card.isSafe
             ? 'fill-white dark:fill-slate-950'
             : card.isPermanentPonr
@@ -331,8 +319,8 @@ export function PilgrimageRoutePonrSchematic({
             : card.isPermanentPonr
               ? 'CUTOFF'
               : card.isDarkAeonGated
-                ? 'DARK AEON'
-                : 'GATE';
+                ? 'GET NOW'
+                : 'CHECK';
 
           return (
             <g
@@ -357,7 +345,15 @@ export function PilgrimageRoutePonrSchematic({
                 height="124"
                 rx="7"
                 strokeWidth="1.6"
-                className={cardClass}
+                className={
+                  card.isSafe
+                    ? 'svg-card-done'
+                    : card.isPermanentPonr
+                      ? 'svg-card-ponr'
+                      : card.isDarkAeonGated
+                        ? 'svg-card-dark-aeon'
+                        : 'svg-card'
+                }
               />
 
               {/* Top Tag Row */}
@@ -371,7 +367,13 @@ export function PilgrimageRoutePonrSchematic({
                 height="18"
                 rx="9"
                 strokeWidth="1"
-                className={pillClass}
+                className={
+                  card.isSafe
+                    ? 'svg-aqua-badge'
+                    : card.isPermanentPonr
+                      ? 'svg-ponr-badge'
+                      : 'svg-pyrefly-badge'
+                }
               />
               <text
                 x={x + 134}

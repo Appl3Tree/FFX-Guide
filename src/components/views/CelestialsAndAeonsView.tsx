@@ -370,7 +370,7 @@ export function CelestialsAndAeonsView({
                       </span>
                       {w.linkedAeon && (
                         <span className="ff10-pill ff10-pill-aqua">
-                          Unlocks {w.linkedAeon} BDL
+                          Gives {w.linkedAeon} Break Damage Limit
                         </span>
                       )}
                     </div>
@@ -686,7 +686,7 @@ export function CelestialsAndAeonsView({
                       <th className="py-2 pr-3">Unique Special (Rank)</th>
                       <th className="py-2 pr-3">Overdrive (Rank)</th>
                       <th className="py-2 pr-3">KO Recovery</th>
-                      <th className="py-2">Verified Effect</th>
+                      <th className="py-2">Effect</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -853,11 +853,6 @@ export function CelestialsAndAeonsView({
                   </div>
                   <p className="text-ink-secondary">{grid.breakdown}</p>
                   <p className="leading-relaxed text-ink">{grid.bestFor}</p>
-                  {grid.legacyCountNote && (
-                    <p className="rounded border border-sky-700/35 bg-sky-500/10 p-2 text-ink-secondary">
-                      {grid.legacyCountNote}
-                    </p>
-                  )}
                 </div>
               );
             })}
@@ -1013,7 +1008,7 @@ export function CelestialsAndAeonsView({
                       <th className="py-2 pr-2">Rank</th>
                       <th className="py-2 pr-3">Grid (Std / Exp)</th>
                       <th className="py-2 pr-3">Aeon Teach</th>
-                      <th className="py-2">Verified Effect</th>
+                      <th className="py-2">Effect</th>
                     </tr>
                   </thead>
                   <tbody>

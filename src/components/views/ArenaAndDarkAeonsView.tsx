@@ -584,14 +584,14 @@ export function ArenaAndDarkAeonsView({
 
                 <div className="ff10-panel-muted space-y-2.5 p-4">
                   <h3 className="font-display text-sm font-bold text-pyrefly">
-                    Optimal 9,999 HP Armor vs. BHPL + Ribbon
+                    Armor for 9,999 HP or Break HP Limit
                   </h3>
                   <p className="leading-relaxed text-ink">
                     <strong>Best Setup (9,999 HP):</strong>{' '}
                     {PENANCE_DOSSIER.optimalArmor9999}
                   </p>
                   <p className="leading-relaxed text-ink-secondary">
-                    <strong className="text-ink">BHPL Alternative:</strong>{' '}
+                    <strong className="text-ink">Break HP Limit Setup:</strong>{' '}
                     {PENANCE_DOSSIER.bhplAlternative}
                   </p>
                   <p className="text-ink-secondary">

@@ -140,7 +140,7 @@ export const CELESTIAL_WEAPONS: readonly CelestialWeaponEntry[] = [
     sigilNamePs: 'Jupiter Sigil',
     sigilNameXboxSwitch: 'Mercury Sigil',
     weaponLocation:
-      'Luca – Café. Win a Blitzball Tournament (placing 3rd or higher in a Tournament also qualifies per FF Wiki/Jegged; winning Tournament #1 for Attack Reels unlocks it cleanly), then speak to the bartender while carrying the Celestial Mirror.',
+      'Win a Blitzball Tournament. Your first win can also earn Attack Reels. Take the Celestial Mirror to the bartender in Luca Café to get World Champion.',
     crestLocation:
       'Luca Stadium – Basement A (Besaid Aurochs’ Locker Room). Inspect the row of lockers after departing Luca for Mi’ihen Highroad (or any time afterward).',
     sigilMethod:
@@ -180,7 +180,7 @@ export const CELESTIAL_WEAPONS: readonly CelestialWeaponEntry[] = [
     sigilMethod:
       'Dodge 200 consecutive lightning strikes in the Thunder Plains without leaving the screen, getting hit, or reloading, then open the chest outside Rin’s Travel Agency.',
     minigameTips:
-      'South Crater Trick: Equip No Encounters armor, exit Rin’s Travel Agency south into Thunder Plains – South, and locate the circular crater just southwest of the first lightning rod tower. Walk from the tower into the crater to trigger a 100% deterministic lightning flash every loop, dodge, step back to the tower, and repeat in sets of 20 (aim for 210 to buffer miscounts). Mute audio if sound cues throw off your flash timing.',
+      'South Crater Trick: Equip No Encounters armor and leave Rin’s Travel Agency heading south. Find the round crater just southwest of the first lightning tower. Walk from the tower into the crater to trigger a lightning flash every time, then dodge and walk back. Count in sets of 20 and aim for 210 in case you miscount. Try turning off the sound if it distracts you from the flash.',
     hiddenFormula:
       'Ignores enemy Defense on physical doll hits (not Black Magic or Fury). Damage multiplier = (10 + floor(100 * CurMP / MaxMP)) / 110 — stays at 100% with One MP Cost unless drained by Osmose.',
     scalingType: 'high-mp',
@@ -503,7 +503,6 @@ export interface SphereGridVariantInfo {
   readonly abilityNodes: number;
   readonly editableNodes: number;
   readonly breakdown: string;
-  readonly legacyCountNote?: string;
   readonly bestFor: string;
 }
 
@@ -534,10 +533,8 @@ export const SPHERE_GRID_GUIDE = {
       abilityNodes: 85,
       editableNodes: 720,
       breakdown: '443 stat + 52 lock + 225 empty (+ 85 unremovable ability nodes)',
-      legacyCountNote:
-        'Older GameFAQs guides (bover_87 / KADFC) cite 792 total / 707 editable (68 fewer); data-mined HD Remaster count is 805 active / 720 editable (exactly 55 fewer nodes than Standard).',
       bestFor:
-        'Flexible early cross-classing (e.g. Steal/Use on Kimahri, Black Magic on Yuna) and faster Sphere Master / Perfect Sphere Master trophy completion.',
+        'It’s easier to teach Kimahri Steal and Use or teach Yuna black magic. It also has 55 fewer spaces to fill for Sphere Master and Perfect Sphere Master.',
     },
   ] as readonly SphereGridVariantInfo[],
   donTonberrySetup: {
@@ -550,7 +547,7 @@ export const SPHERE_GRID_GUIDE = {
     loop:
       'Attack Don Tonberry with the Stoic character -> eat Karma -> Auto-Phoenix revives -> repeat until Don Tonberry steps forward 4 times and stops countering -> ensure the Stoic attacker is alive -> Flee! Yields ~1–2M AP (0 to 99 Sphere Levels) in ~2 minutes.',
     redSphereRefill:
-      'Fight Kottos (Mi’ihen Area Conquest) after applying a Power/Mana/Speed/Ability Distiller or Extract skill and Overkill for 40x Red Spheres per 15-second battle (7/8 drop rate; 1/8 gives 2x Dark Matter).',
+      'Use a Power, Mana, Speed, or Ability Distiller (or the matching Extract skill) on Kottos, then finish with an Overkill. Each fight takes about 15 seconds and has an 87.5% (7/8) chance of 40 red spheres or a 12.5% (1/8) chance of 2 Dark Matter.',
   },
   statMaxTargets: [
     {
@@ -608,7 +605,7 @@ export const SPHERE_GRID_GUIDE = {
     },
     {
       stat: 'Magic',
-      targetValue: '255 (Standard) / 181+ (Expert BHPL)',
+      targetValue: '255 (Standard) / 181+ (Expert, 99,999 HP setup)',
       nodesNeeded: '63 (+4 nodes on Standard)',
       arenaSource: 'Jumbo Flan (Species Conquest — use Anima Pain / Doublecast Ultima)',
       mathNote: 'Optional for physical Quick Hit endgame; boosts Aeon magic, Doublecast Ultima, and Auto-Life healing.',

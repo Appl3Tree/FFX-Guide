@@ -55,9 +55,9 @@ const ROUTE_EVENT_LABELS: Readonly<Record<string, string>> = {
   'pickup-celestial-mirror': 'Celestial Mirror (Remiem -> Macalania Woods)',
   'pickup-remiem-5-chests': 'Remiem Chocobo Race: 5-Chest Win (Chocobo Master)',
   'pickup-yojimbo-option-3': 'Yojimbo Option 3 ("Most Powerful of Enemies")',
-  'pickup-wantz-gagazet': 'Speak to Wantz on Mt. Gagazet (4-Slot Shop Flag)',
+  'pickup-wantz-gagazet': 'Speak to Wantz on Mt. Gagazet to open his shop later',
   'pickup-durren-blitz': 'Recruit Durren (Before Selecting "Sin")',
-  'pickup-omega-chests': 'Omega Ruins 12-Chest RNG Challenge (Optional)',
+  'pickup-omega-chests': 'Omega Ruins 12-Chest Challenge (Optional)',
 };
 
 function dedupe(ids: readonly string[]): readonly string[] {
@@ -121,15 +121,15 @@ export const PLAYSTYLE_META: Readonly<Record<PlaystyleMode, PlaystyleMeta>> = {
     shortLabel: 'Story+',
     tagline: 'Zero permanent regrets on a main pilgrimage run',
     description:
-      'Tracks all main story chapters, the 4 permanently missable Al Bhed Primers (XIX–XXII), all 6 Cloister Destruction Spheres, critical Dark Aeon traps (Besaid Energy Blast/Jecht Sphere, Sun Crest), Wantz, and O’aka.',
+      'Follow the main story and pick up the 4 one-time Al Bhed Primers (XIX–XXII), all 6 hidden temple treasures, and key items that are harder to get later. Includes the shop cutoffs for Wantz and O’aka.',
   },
   platinum: {
     mode: 'platinum',
     label: 'Platinum / 34 Trophies',
     shortLabel: 'Platinum',
-    tagline: 'Full 34/34 PlayStation & Steam Trophy Roadmap',
+    tagline: 'Earn all 34 trophies on PlayStation or Steam',
     description:
-      'Tracks every chapter, Primer, Jecht Sphere, Aeon, Celestial Weapon/Crest/Sigil, Ronso Rage, 102 Captures, 35 Arena Creations, 8 Dark Aeons, Penance, and all 34 Trophies (omits non-trophy Durren & Omega 12-chest RNG).',
+      'Adds the collections, minigames, and optional battles needed for all 34 trophies. You can skip side tasks that don’t count toward trophies.',
   },
   '100%': {
     mode: '100%',
@@ -137,7 +137,7 @@ export const PLAYSTYLE_META: Readonly<Record<PlaystyleMode, PlaystyleMeta>> = {
     shortLabel: 'True 100%',
     tagline: 'Every single trophy, recruit, and optional challenge',
     description:
-      'Tracks all Platinum objectives PLUS non-trophy permanent missables and collector feats including Durren (pre-Sin Blitzball recruit) and the 1/240 Omega Ruins 12-Chest challenge.',
+      'Do everything in Platinum, plus one-time extras that don’t count toward trophies, such as recruiting Durren and opening all 12 chests in Omega Ruins (0.42% chance, 1/240).',
   },
 };
 

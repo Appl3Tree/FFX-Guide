@@ -26,7 +26,7 @@ const KIND_LABELS: Record<SearchDocument['kind'], string> = {
   'ronso-rage': 'Ronso Rage',
   mix: 'Rikku Mix',
   blitzball: 'Blitzball',
-  'blitz-tech': 'Blitz Tech',
+  'blitz-tech': 'Blitzball Technique',
   ability: 'Ability',
   'auto-ability': 'Auto-Ability',
   status: 'Status',
@@ -153,8 +153,8 @@ export function CommandPalette({
   if (!open) return null;
 
   const indexingLabel = catalogTotalEntries
-    ? `Indexing full ${catalogTotalEntries}-entry Spira reference catalogs...`
-    : 'Indexing full Spira reference catalogs...';
+    ? `Getting ${catalogTotalEntries} guide entries ready to search…`
+    : 'Getting guide entries ready to search…';
 
   return (
     <div
@@ -184,7 +184,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search 26 stops, 26 Primers, 7 Celestials, 8 Aeons, 64 Mixes, 102 Captures, Dark Aeons, Penance, or trophies..."
+            placeholder="Search for a place, item, character, or enemy…"
             className="w-full rounded bg-transparent px-1.5 py-0.5 text-sm text-white placeholder:text-sky-200/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             aria-label="Search Final Fantasy X HD guide"
           />
@@ -204,9 +204,9 @@ export function CommandPalette({
               ? indexingLabel
               : deferredQuery.trim()
                 ? `${results.length} matching entries`
-                : 'Quick jumps across Walkthrough, Celestials & Aeons, Party & 64 Mixes, Monster Arena & Dark Aeons, Bestiary & Items, and 34 Trophies'}
+                : 'Search the walkthrough, reference pages, and trophy list.'}
           </span>
-          <span className="hidden font-mono sm:inline">↑↓ Navigate · Enter Jump · Esc Close</span>
+          <span className="hidden font-mono sm:inline">↑↓ Move · Enter Open · Esc Close</span>
         </div>
 
         <div className="overflow-y-auto p-2">
@@ -217,10 +217,9 @@ export function CommandPalette({
               ) : (
                 <>
                   No guide entries matched &ldquo;{deferredQuery}&rdquo;. Try searching{' '}
-                  <span className="font-mono">Sun Crest</span>,{' '}
-                  <span className="font-mono">Primer XIX</span>,{' '}
-                  <span className="font-mono">Trio of 9999</span>, or{' '}
-                  <span className="font-mono">Don Tonberry</span>.
+                  <span className="font-mono">Besaid</span>,{' '}
+                  <span className="font-mono">Al Bhed Primer</span>, or{' '}
+                  <span className="font-mono">Phoenix Down</span>.
                 </>
               )}
             </p>

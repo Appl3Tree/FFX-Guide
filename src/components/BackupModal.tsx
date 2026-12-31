@@ -88,7 +88,7 @@ export function BackupModal({
       if ((hadActiveRead || hadPendingAction) && openRef.current) {
         setFeedback({
           kind: 'err',
-          text: 'Pending backup action cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed, so the backup action was canceled. Try again.',
         });
       }
     }
@@ -116,10 +116,10 @@ export function BackupModal({
       a.click();
       URL.revokeObjectURL(url);
       setFeedback({ kind: 'ok', text: 'Backup file downloaded.' });
-    } catch (err) {
+    } catch {
       setFeedback({
         kind: 'err',
-        text: err instanceof Error ? err.message : 'Unable to export backup JSON.',
+        text: 'Could not save the backup file. If your notes are long, try shortening them first.',
       });
     }
   }
@@ -127,11 +127,11 @@ export function BackupModal({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(exportBackupJson(state));
-      setFeedback({ kind: 'ok', text: 'Backup JSON copied to clipboard.' });
+      setFeedback({ kind: 'ok', text: 'Backup copied to clipboard.' });
     } catch {
       setFeedback({
         kind: 'err',
-        text: 'Clipboard unavailable in this browser context. Use Download Backup instead.',
+        text: 'Could not copy the backup. Use Save Backup File instead.',
       });
     }
   }
@@ -139,21 +139,26 @@ export function BackupModal({
   function applyBackup(raw: string, expectedUid: string | null = sessionUidRef.current) {
     const parsed = parseBackupJson(raw);
     if (!parsed.ok) {
-      setFeedback({ kind: 'err', text: parsed.error });
+      setFeedback({
+        kind: 'err',
+        text: parsed.error === 'This backup file contains disallowed properties and cannot be imported.'
+          ? 'Invalid backup file. Choose a backup saved by this guide.'
+          : parsed.error,
+      });
       return;
     }
     const applied = onReplaceState(parsed.state, expectedUid);
     if (!applied) {
       setFeedback({
         kind: 'err',
-        text: 'Backup restore cancelled because the active account session changed or a sync conflict requires resolution first.',
+        text: 'Could not load the backup. Make sure you’re in the right account and choose which save to keep if prompted.',
       });
       return;
     }
     setImportText('');
     setFeedback({
       kind: 'ok',
-      text: `Restored backup with ${Object.values(parsed.state.checked).filter(Boolean).length} checked entries.`,
+      text: `Loaded backup with ${Object.values(parsed.state.checked).filter(Boolean).length} checked items.`,
     });
   }
 
@@ -190,7 +195,7 @@ export function BackupModal({
       if (sessionUidRef.current !== startedUid) {
         setFeedback({
           kind: 'err',
-          text: 'Backup restore cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed, so the backup wasn’t loaded. Try again.',
         });
         return;
       }
@@ -221,7 +226,7 @@ export function BackupModal({
       className="ff10-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Backup, Restore, and Spira Pilgrimage Notes"
+      aria-label="Backup and notes"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -233,13 +238,13 @@ export function BackupModal({
       >
         <div className="ff10-window-header flex items-center justify-between px-4 py-3">
           <h2 className="font-display text-lg font-bold text-white">
-            Save Backup &amp; Spira Pilgrimage Notes
+            Backup &amp; Notes
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="ff10-rail-btn px-2 py-1"
-            aria-label="Close backup modal"
+            aria-label="Close backup and notes"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -249,28 +254,28 @@ export function BackupModal({
           {/* Export */}
           <section className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-bold text-ink">Export Progress</h3>
+              <h3 className="font-display text-base font-bold text-ink">Save a Backup</h3>
               <span className="font-mono text-xs text-ink-muted">{checkedCount} items checked</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={handleDownload} className="ff10-btn-primary">
                 <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download JSON Backup</span>
+                <span>Save Backup File</span>
               </button>
               <button type="button" onClick={handleCopy} className="ff10-btn">
                 <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>Copy JSON</span>
+                <span>Copy Backup</span>
               </button>
             </div>
           </section>
 
           {/* Import */}
           <section className="space-y-2 border-t ff10-divider pt-4">
-            <h3 className="font-display text-base font-bold text-ink">Restore Backup</h3>
+            <h3 className="font-display text-base font-bold text-ink">Load a Backup</h3>
             <div className="flex flex-wrap items-center gap-2">
               <label className="ff10-btn cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-sky-900 dark:focus-within:outline-cyan-300">
                 <FileUp className="h-4 w-4" aria-hidden="true" />
-                <span>Choose JSON File</span>
+                <span>Load Backup File</span>
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -283,9 +288,9 @@ export function BackupModal({
               rows={3}
               value={importText}
               onChange={handleImportTextChange}
-              placeholder="Or paste exported backup JSON here..."
+              placeholder="Or paste a backup you copied…"
               className="ff10-input font-mono text-xs"
-              aria-label="Paste backup JSON"
+              aria-label="Paste a copied backup"
             />
             <button
               type="button"
@@ -293,7 +298,7 @@ export function BackupModal({
               onClick={() => applyBackup(importText)}
               className="ff10-btn-secondary"
             >
-              Restore Pasted JSON
+              Load Pasted Backup
             </button>
           </section>
 
@@ -305,7 +310,7 @@ export function BackupModal({
                 className="flex items-center gap-1.5 font-display text-base font-bold text-ink"
               >
                 <StickyNote className="h-4 w-4 text-aqua" aria-hidden="true" />
-                <span>Sphere Grid, Celestial &amp; Arena Run Notes</span>
+                <span>Your Notes</span>
               </label>
               <span className="font-mono text-xs text-ink-muted">
                 {state.notes.length} / {MAX_NOTES_LENGTH}
@@ -317,7 +322,7 @@ export function BackupModal({
               maxLength={MAX_NOTES_LENGTH}
               value={state.notes}
               onChange={(e) => onUpdateNotes(e.target.value)}
-              placeholder="Track Al Bhed Primers XIX–XXII, Wantz Gagazet talk, Durren recruit before Sin, Besaid Jecht Sphere, Yojimbo Compatibility, or Arena captures..."
+              placeholder="What do you want to remember for your next session?"
               className="ff10-input text-xs"
             />
           </section>
@@ -345,9 +350,7 @@ export function BackupModal({
             ) : (
               <div className="flex flex-wrap items-center gap-2 rounded-md border border-rose-600/60 bg-rose-600/15 p-3">
                 <p className="w-full text-xs font-medium text-ink">
-                  This clears every checked pilgrimage stop, Primer, Jecht Sphere, Celestial Weapon,
-                  Aeon, Overdrive, Arena capture, Dark Aeon, and trophy. Preferences and notes stay
-                  intact.
+                  This unchecks every item in the guide. It won’t change your settings or notes.
                 </p>
                 <button
                   type="button"
@@ -360,7 +363,7 @@ export function BackupModal({
                     if (!applied) {
                       setFeedback({
                         kind: 'err',
-                        text: 'Checklist reset cancelled because the active account session changed or a sync conflict requires resolution first.',
+                        text: 'Could not reset the checklist. Make sure you’re in the right account and choose which save to keep if prompted.',
                       });
                       return;
                     }

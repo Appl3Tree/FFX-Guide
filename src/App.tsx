@@ -396,11 +396,11 @@ export default function App() {
       { id: 'walkthrough', label: 'Walkthrough', badge: `${stepsDone}/${orderedSteps.length}` },
       {
         id: 'celestials',
-        label: 'Celestials & Aeons',
+        label: 'Weapons & Aeons',
         badge: `${celestialsDone + aeonsDone}/${CELESTIAL_WEAPONS.length + AEONS.length}`,
       },
       { id: 'party', label: 'Party, Mix & Primers', badge: `${partyDone}/${partyTotal}` },
-      { id: 'arena', label: 'Arena & Dark Aeons', badge: `${arenaDone}/${arenaTotal}` },
+      { id: 'arena', label: 'Arena & Endgame', badge: `${arenaDone}/${arenaTotal}` },
       {
         id: 'codex',
         label: 'Bestiary & Items',
@@ -442,12 +442,12 @@ export default function App() {
   );
 
   const syncBadgeLabel = useMemo(() => {
-    if (!firebaseEnabled) return 'Local';
-    if (syncStatus === 'conflict') return 'Conflict';
-    if (syncStatus === 'syncing') return 'Syncing';
-    if (syncStatus === 'synced' && user) return 'Synced';
-    if (syncStatus === 'error') return 'Error';
-    return 'Cloud Sync';
+    if (!firebaseEnabled) return 'Saved on This Device';
+    if (syncStatus === 'conflict') return 'Choose a Save';
+    if (syncStatus === 'syncing') return 'Saving…';
+    if (syncStatus === 'synced' && user) return 'Saved to Your Account';
+    if (syncStatus === 'error') return 'Cloud Save Unavailable';
+    return 'Cloud Account';
   }, [firebaseEnabled, syncStatus, user]);
 
   function renderNavIcon(id: ViewId) {
@@ -478,7 +478,7 @@ export default function App() {
             htmlFor={`${idPrefix}-playstyle`}
             className="block font-display text-[11px] font-bold uppercase tracking-widest text-aqua"
           >
-            Playstyle Scope
+            Playstyle
           </label>
           <select
             id={`${idPrefix}-playstyle`}
@@ -550,10 +550,9 @@ export default function App() {
         </div>
       </div>
 
-      {/* 7-View Spira Pilgrimage Ledger */}
       <nav aria-label="Guide sections" className="ff10-window p-2.5">
         <p className="px-2 pb-2 font-display text-[11px] font-bold uppercase tracking-widest text-aqua">
-          Spira Sphere Ledger
+          Guide Sections
         </p>
         <ul className="space-y-1">
           {navItems.map((item) => {
@@ -588,7 +587,7 @@ export default function App() {
           ) : (
             <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-aqua" aria-hidden="true" />
           )}
-          <span>{nextGate ? 'Next Cutoff Gate' : 'All Cutoffs Clear'}</span>
+          <span>{nextGate ? 'Next Cutoff' : 'All Cutoffs Clear'}</span>
         </div>
         {nextGate ? (
           <>
@@ -607,12 +606,12 @@ export default function App() {
               className="ff10-btn w-full py-1.5 text-xs"
             >
               <AlertTriangle className="h-3.5 w-3.5 text-ponr" aria-hidden="true" />
-              <span>Jump to Gate</span>
+              <span>Go to Cutoff</span>
             </button>
           </>
         ) : (
           <p className="text-xs text-ink-secondary">
-            Every permanent missable and Dark Aeon cutoff in your active scope is cleared.
+            You’ve checked every cutoff for your playstyle.
           </p>
         )}
       </div>
@@ -728,7 +727,7 @@ export default function App() {
                 disabled={hasConflict}
                 onClick={openBackupModal}
                 className="ff10-rail-btn"
-                aria-label="Open JSON backup and notes"
+                aria-label="Open backup and notes"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden md:inline">Backup</span>
@@ -739,7 +738,7 @@ export default function App() {
                 disabled={hasConflict}
                 onClick={openAuthModal}
                 className={`ff10-rail-btn ${user ? 'ff10-rail-btn-active' : ''}`}
-                aria-label="Open account cloud sync"
+                aria-label="Open cloud account settings"
               >
                 {firebaseEnabled ? (
                   <Cloud className="h-3.5 w-3.5" aria-hidden="true" />

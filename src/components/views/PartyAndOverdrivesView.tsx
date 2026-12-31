@@ -511,7 +511,7 @@ export function PartyAndOverdrivesView({
                 All 17 HD Remaster Overdrive Modes
               </h2>
               <span className="font-mono text-xs text-cyan-200">
-                Stoic + Comrade = Don Tonberry AP Engine
+                Earning AP with Stoic and Comrade
               </span>
             </div>
             <div className="overflow-x-auto p-4">
@@ -1171,7 +1171,7 @@ export function PartyAndOverdrivesView({
                     <tr className="border-b ff10-divider font-mono text-[11px] uppercase text-ink-muted">
                       <th className="py-2 pr-3">Competition</th>
                       <th className="py-2 pr-3">Placement</th>
-                      <th className="py-2">Verified Prize Pool &amp; Odds</th>
+                      <th className="py-2">Possible Prizes &amp; Odds</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1260,9 +1260,11 @@ export function PartyAndOverdrivesView({
                         {tech.name}
                       </h3>
                       <div className="flex items-center gap-1.5">
-                        <span className="ff10-pill ff10-pill-sphere font-mono">
-                          HP {tech.hpCost}
-                        </span>
+                        {tech.hpCost !== undefined && (
+                          <span className="ff10-pill ff10-pill-sphere font-mono">
+                            HP Cost: {tech.hpCost}
+                          </span>
+                        )}
                         <span className="ff10-pill ff10-pill-aqua">
                           {tech.acquisition}
                         </span>

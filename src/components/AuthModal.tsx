@@ -36,12 +36,12 @@ export interface AuthModalProps {
 }
 
 const STATUS_LABELS: Record<SyncStatus, string> = {
-  'local-only': 'Local Browser Storage Only',
-  'signed-out': 'Signed Out (Local Storage Active)',
-  syncing: 'Syncing with Cloud...',
-  synced: 'Synced Across Devices',
-  conflict: 'Sync Conflict Needs Resolution',
-  error: 'Sync Error',
+  'local-only': 'Saved on This Device',
+  'signed-out': 'Signed Out — Saved on This Device',
+  syncing: 'Saving to Your Account…',
+  synced: 'Saved to Your Account',
+  conflict: 'Choose Which Save to Keep',
+  error: 'Cloud Save Unavailable',
 };
 
 export function AuthModal({
@@ -185,7 +185,7 @@ export function AuthModal({
       await onSignOut();
       setEmail('');
       setPassword('');
-      setNotice('Signed out. Guest progress remains saved locally in this browser.');
+      setNotice('Signed out. Your guest progress stays on this device.');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'Unable to sign out.');
     } finally {
@@ -198,7 +198,7 @@ export function AuthModal({
       className="ff10-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Cloud Sync and Account"
+      aria-label="Cloud account"
       onClick={(e) => {
         if (e.target === e.currentTarget) safeClose();
       }}
@@ -215,14 +215,14 @@ export function AuthModal({
             ) : (
               <CloudOff className="h-5 w-5 text-cyan-300" aria-hidden="true" />
             )}
-            <h2 className="font-display text-lg font-bold text-white">Cloud Progress Sync</h2>
+            <h2 className="font-display text-lg font-bold text-white">Cloud Account</h2>
           </div>
           <button
             type="button"
             onClick={safeClose}
             disabled={busy}
             className="ff10-rail-btn px-2 py-1"
-            aria-label="Close cloud sync modal"
+            aria-label="Close account settings"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -236,11 +236,10 @@ export function AuthModal({
 
           {!firebaseEnabled ? (
             <div className="ff10-panel-muted space-y-2 p-4 text-sm text-ink-secondary">
-              <p className="font-semibold text-ink">Local Browser Save Active</p>
+              <p className="font-semibold text-ink">Your Progress Stays on This Device</p>
               <p className="text-xs leading-relaxed">
-                Every pilgrimage stop, Al Bhed Primer, Celestial Weapon, Arena capture, and Sphere
-                Grid note is saved automatically on this device. Move progress between devices
-                anytime using the Backup &amp; Export window.
+                Your checklist and notes are saved here automatically. To move them to another
+                device, save a backup file from Backup &amp; Notes.
               </p>
             </div>
           ) : user ? (
@@ -251,12 +250,11 @@ export function AuthModal({
                   <span className="font-semibold">Connected FF-Guides Account</span>
                 </div>
                 <p className="font-mono text-xs text-ink">
-                  {user.email ?? user.displayName ?? user.uid}
+                  {user.email ?? user.displayName ?? 'Signed in'}
                 </p>
                 <p className="text-xs text-ink-muted">
-                  Checklist progress, theme, Spoiler-Safe mode, Crest/Sigil naming, Sphere Grid
-                  mode, and run notes sync automatically across devices. Focus mode and playstyle
-                  stay tailored per device.
+                  Your checklist, notes, and guide settings follow you when you sign in on another
+                  device. Focus Mode and playstyle are set separately on each device.
                 </p>
               </div>
 
@@ -291,7 +289,7 @@ export function AuthModal({
               <div
                 className="grid grid-cols-3 gap-1.5"
                 role="tablist"
-                aria-label="Authentication mode"
+                aria-label="Account options"
               >
                 {AUTH_MODES.map((tab, idx) => {
                   const selected = mode === tab.id;

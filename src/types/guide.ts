@@ -620,7 +620,7 @@ export interface BlitzballTechniqueEntry {
     | 'goalie'
     | 'passive'
     | 'unlock';
-  readonly hpCost: string;
+  readonly hpCost?: string;
   readonly acquisition: 'Techcopy' | 'Prize' | 'Minigame' | 'Special';
   readonly effect: string;
   readonly notes?: string;
