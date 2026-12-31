@@ -88,7 +88,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       'Swim east across Besaid Beach for Yuna’s Moon Crest, collect Primer II inside the Crusaders’ Lodge, clear Besaid Cloister WITH its Destruction Sphere treasure (Rod of Wisdom — mandatory for Anima!), and backtrack into Besaid Village immediately after leaving to grab Valefor’s second Overdrive (Energy Blast) from the dog.',
     directions: [
       'Besaid Beach: Swim east across the cove FIRST to the tucked-away shore alcove for Yuna’s Moon Crest, and open the western beach chest (by the boats/nets) for Antidote x2. After Wakka’s cutscene, talk to the Aurochs for free gifts: Keepa (x2 -> 200 Gil), Botta (2x Potion), Jassu (3x Potion), and Datto (x4 -> Hi-Potion).',
-      'Besaid Valley (Water Passage): Swim south along the west wall for a Phoenix Down chest, southeast into the elbow’s SW corner for a hidden Hi-Potion, and north past the bend for Antidote x2. ABILITY SPHERE NOTE: Piranhas here are your last repeatable source of Ability Spheres (rare drop) until Mi’ihen/Kilika — early grinding is unnecessary if you Overkill upcoming bosses (Klikk, Kimahri, Echuilles), as Piranhas vanish permanently once you climb out of the water.',
+      'Besaid Valley (Water Passage): Swim south along the west wall for a Phoenix Down chest, southeast into the elbow’s SW corner for a hidden Hi-Potion, and north past the bend for Antidote x2. ABILITY SPHERE NOTE: Piranhas here are your last repeatable source of Ability Spheres (rare drop) until Mi’ihen/Kilika — early grinding is unnecessary if you Overkill early bosses (Klikk, Kimahri, Echuilles), as Piranhas vanish permanently once you climb out of the water.',
       'Besaid Village & Temple Setup: Grab Phoenix Down outside the SW shop tent, follow the narrow hidden west path (check mini-map!) to the ruined hut for 400 Gil, Hi-Potion & 2x Potion, and enter the NW Crusaders’ Lodge for Al Bhed Primer Vol. II on the floor near the counter. Visit Besaid Temple (inspect the robed statue right of the stairs), nap at Wakka’s east-central hut, then return to Besaid Temple for Cloister #1.',
       'CRITICAL EARLY BACKTRACK (Energy Blast): After clearing the Cloister, naming Valefor, and receiving Brotherhood + Map the next morning, step out of the village and IMMEDIATELY re-enter Besaid Village! Speak to the SW shopkeeper about her dog, then enter the NE weaver’s tent and examine the dog to unlock Valefor’s 2nd Overdrive, Energy Blast (must be done before Act 3 to avoid Dark Valefor!).',
       'Promontory, Kimahri Duel & Pier Parting Gifts: Ascend Village Slope (rotate every hero in combat so all earn AP), save at Promontory, and Overkill Kimahri (750 HP; Cheer x5 + Spiral Cut >= 300 dmg = 4x Ability Spheres!). Optionally pop back into Besaid Village now that the Equipment Shop opened, beat the two scripted Garuda tutorials on Waterfall Way (Valefor & Wakka Dark Attack), and BEFORE boarding the S.S. Liki speak to EVERY pier villager for parting gifts: man in green (Ether), woman in maroon skirt (talk x2 -> 3x Phoenix Down), priest (Seeker’s Ring [HP +10%] for Yuna), shirtless man (400 Gil), and little boy (talk x2 -> Remedy).',
@@ -163,7 +163,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       id: 'gate-besaid-departure',
       title: 'Besaid First-Visit Safety Gate (Avoid Dark Valefor!)',
       warning:
-        'In FFX HD Remaster, Dark Valefor (800,000 HP) blocks Besaid Village once Act 3 begins. Confirm Primer II, Besaid’s Destruction Sphere (Rod of Wisdom), Moon Crest, and Valefor’s Energy Blast BEFORE boarding the ferry!',
+        'In FFX HD Remaster, Dark Valefor (800,000 HP) blocks Besaid Village once you return via Airship in Act 3. Confirm Primer II, Besaid’s Destruction Sphere (Rod of Wisdom), and Valefor’s Energy Blast inside the village (plus Moon Crest on the beach) BEFORE boarding the ferry!',
       recovery: 'dark-aeon-gated',
       isPermanentPonr: false,
       requiredCheckIds: [
@@ -177,6 +177,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     linkedPrimerIds: ['primer-02'],
     linkedAchievementIds: ['ach-the-right-thing'],
     linkedEnemyIds: [
+      'enemy-piranha',
       'enemy-dingo',
       'enemy-condor',
       'enemy-water-flan',
@@ -838,12 +839,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       id: 'gate-besaid-jecht-backtrack',
       title: 'Besaid Jecht Sphere & Valefor Backtrack Window (Pre-Dark Valefor)',
       warning:
-        'This is your last stress-free window to walk back to Besaid Village without facing Dark Valefor (800,000 HP) in Act 3. Grab Jecht Sphere #2 (and confirm Besaid’s Destruction Sphere & Energy Blast) before entering Macalania Temple!',
+        'This is your last stress-free window to walk back to Besaid Village without facing Dark Valefor (800,000 HP) in Act 3. Grab Jecht Sphere #2 (and confirm Primer II, Besaid’s Destruction Sphere & Energy Blast) before entering Macalania Temple!',
       recovery: 'dark-aeon-gated',
       isPermanentPonr: false,
       requiredCheckIds: [
         'jecht-01',
         'jecht-02',
+        'primer-02',
         'cloister-besaid',
         'pickup-valefor-energy-blast',
       ],
