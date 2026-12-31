@@ -1642,7 +1642,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     directions: [
       'Ruins and dome: Pick up a Fortune Sphere and Spiritual Targe on the overpass. Inside the dome, check the upper U-turn for 10,000 Gil, the east fork past the Save Sphere for a Friend Sphere, and the lower path after the spirit scene for a Lv. 3 Key Sphere. The corridor holds a Luck Sphere. You can also steal Purifying Salt from Fallen Monks, though it’s rare; save it to add No Encounters to armor.',
       'First visit to the trial: Follow the matching-shape puzzle below. Use the four corner pedestals in the small room and the Kilika and Besaid Spheres from the large room. You can’t get the hidden treasure on this visit; come back in Stop 19.',
-      'Spectral Keeper (52,000 HP): Berserk Ward fully blocks its Berserk Tail, which has a 50% chance to inflict Berserk. Leave an empty platform between each of your three characters so its three-platform counter hits only one of them. Use Move to get off Glyph Mines as soon as it plants them, after every fourth damaging hit. They knock out anyone still standing on them when they go off. Overkill starts at 8,000 damage; aim for 9,999 or more as a safe finish.',
+      'Spectral Keeper (52,000 HP): Berserk Ward fully blocks its Berserk Tail, which has a 50% chance to inflict Berserk. Leave an empty platform between each of your three characters so its three-platform counter hits only one of them. Use Move to get off Glyph Mines as soon as it plants them, after every fourth damaging hit. They knock out anyone still standing on them when they go off. Aim for at least 9,999 damage on the finishing hit to earn an Overkill.',
       'Guardian in The Beyond: Equip Deathproof if you’ve added it with 60 Farplane Winds from opening the Calm Lands Arena. Deathproof blocks Mega Death; Death Ward does not. If you don’t have it, keep one or two characters under Zombie when the third phase starts so they survive. Watch for Mind Blast on turn four of that phase and finish with 10,000 or more damage for Overkill.',
       'Sun Crest: After the victory scenes, don’t take the front doors. Walk down the back staircase to warp and make Tidus’s Sun Crest chest appear. Open it and check Key Items before you leave. The chest is much harder to reach later.',
     ],
@@ -1661,10 +1661,9 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         weaknesses: 'Vulnerable to Provoke, Mental Break & Silence (Immune to Armor Break!)',
         steal: 'Ether (common) / Turbo Ether (rare)',
         drop: 'Lv. 4 Key Sphere (2 Overkill)',
-        overkillThreshold: '8,000',
         recommendedParty: 'Tidus (Provoke + Berserk Ward), Yuna/Lulu (Holy/Magic), Auron',
         tactics:
-          'Guard and Sentinel don’t work on the six-platform ring, and Move takes a turn. Leave an empty platform between allies so the three-platform counter only hits one person. Give your Provoke user Berserk Ward to block Berserk Tail (normally a 50% chance to inflict Berserk). After every four damaging hits, it puts Glyph Mines on two random platforms. Move before their marked turn; the blast knocks out anyone there and can’t be blocked. Use Mental Break, Holy, black magic, or Overdrives. A finishing hit of at least 8,000 damage gives an Overkill and 2 Lv. 4 Key Spheres; aim for 9,999 or more to be safe.',
+          'Guard and Sentinel don’t work on the six-platform ring, and Move takes a turn. Leave an empty platform between allies so the three-platform counter only hits one person. Give your Provoke user Berserk Ward to block Berserk Tail (normally a 50% chance to inflict Berserk). After every four damaging hits, it puts Glyph Mines on two random platforms. Move before their marked turn; the blast knocks out anyone there and can’t be blocked. Use Mental Break, Holy, black magic, or Overdrives. Aim for at least 9,999 damage on the finishing hit to earn an Overkill and 2 Lv. 4 Key Spheres.',
         recovery: 'automatic',
       },
       {

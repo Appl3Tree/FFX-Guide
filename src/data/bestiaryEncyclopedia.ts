@@ -3185,7 +3185,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     steal: 'Ether / Turbo Ether (rare)',
     drop: 'Lv. 4 Key Sphere',
     recovery: 'automatic',
-    tactics: 'Leave an empty spot between allies on the six-platform ring so the three-platform counter hits only one character. Pair Provoke with Berserk Ward to block Berserk Tail, which normally has a 50% chance to inflict Berserk. Use Move to escape Glyph Mines after every four damaging hits. Attack with Mental Break, Holy, other magic, or Overdrives. The Overkill threshold is 8,000 damage; aim for a finishing hit of at least 9,999 to be safe and get 2 Lv. 4 Key Spheres.',
+    tactics: 'Leave an empty spot between allies on the six-platform ring so the three-platform counter hits only one character. Pair Provoke with Berserk Ward to block Berserk Tail, which normally has a 50% chance to inflict Berserk. Use Move to escape Glyph Mines after every four damaging hits. Attack with Mental Break, Holy, other magic, or Overdrives. Aim for at least 9,999 damage on the finishing hit to earn an Overkill and 2 Lv. 4 Key Spheres.',
   },
   {
     id: 'boss-yunalesca',
