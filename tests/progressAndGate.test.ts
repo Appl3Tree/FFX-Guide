@@ -124,6 +124,17 @@ describe('FFX playstyle progress summaries, PreCutoffGate evaluation & spoiler h
     ).toBe(true);
   });
 
+  it('does not require beach treasure or a closed Cloister to clear a village cutoff', () => {
+    const firstVisit = WALKTHROUGH_STEPS.find(({ id }) => id === 'step-02')!.gate!;
+    const earlyReturn = WALKTHROUGH_STEPS.find(({ id }) => id === 'step-10')!.gate!;
+    const villagePickups = { 'primer-02': true, 'pickup-valefor-energy-blast': true };
+
+    expect(evaluateGate(firstVisit, '100%', villagePickups).remainingIds).toEqual(['cloister-besaid']);
+    expect(evaluateGate(firstVisit, '100%', { ...villagePickups, 'cloister-besaid': true }).isSafe).toBe(true);
+    expect(evaluateGate(earlyReturn, '100%', { ...villagePickups, 'jecht-02': true }).isSafe).toBe(true);
+    expect(evaluateGate(earlyReturn, '100%', { 'jecht-02': true, 'pickup-valefor-energy-blast': true }).remainingIds).toEqual(['primer-02']);
+  });
+
   it('resolves spoiler-safe vs revealed text cleanly via resolveSpoilerText, hasRedactedSpoiler & getProgressLabel', () => {
     const safe = 'Zanarkand Sanctuary Guardian';
     const spoiler = 'Yunalesca (3 Phases)';

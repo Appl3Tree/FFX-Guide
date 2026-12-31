@@ -25,7 +25,7 @@ const GATE_CARD_META: readonly GateCardMeta[] = [
     actTag: 'A1 · #02',
     safeTitle: 'Besaid Departure',
     line1: 'Cloister #1 · Primer II',
-    line2: 'Energy Blast · Moon Crest',
+    line2: 'Energy Blast',
   },
   {
     stepId: 'step-05',

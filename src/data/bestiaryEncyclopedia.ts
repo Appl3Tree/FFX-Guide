@@ -2047,7 +2047,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     drop: 'Power Sphere/Mana Sphere/Speed Sphere / Ability Sphere (rare)',
     recovery: 'permanent-missable',
     missableNote: 'Vanishes permanently once Tidus and Wakka climb out of Besaid Valley’s water passage.',
-    tactics: 'Swarms in groups of 1–3 during the salvage dive and Besaid water passage; Steal early Grenades with Rikku in the Prologue, and note Besaid’s water passage is the last repeatable Ability Sphere rare-drop spot until Mi’ihen/Kilika.',
+    tactics: 'Steal Grenades with Rikku at the Salvage Ship. With Wakka in Besaid, use normal attacks. Single, double and triple groups usually drop Power, Mana and Speed Spheres respectively; any group can drop an Ability Sphere instead.',
   },
   {
     id: 'enemy-worker',
@@ -2768,7 +2768,7 @@ export const BESTIARY_ENCYCLOPEDIA: readonly BestiaryEntry[] = [
     overkillAp: 12,
     gil: 100,
     steal: 'Grenade / Grenade x3 (rare)',
-    drop: 'Power Sphere x2 (only if Pincer Attack is NOT used)',
+    drop: 'Power Sphere ×2 (×4 on Overkill); none if you use Pincer Attack',
     recovery: 'automatic',
     tactics: 'Overkill threshold is 600. After losing 350 HP, Tros backs behind the column for Nautilus Charge — Defend (halves damage, stronger than Stand By’s 50 HP heal) or toss Grenades while out of melee range. Using Pincer Attack on its 2nd retreat stops further Nautilus Charges safely, but FORFEITS the Power Sphere drop; skip Pincer Attack and Defend through Nautilus Charge if you want the 2x Power Spheres.',
   },

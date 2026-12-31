@@ -1263,7 +1263,7 @@ export const AL_BHED_PRIMERS: readonly AlBhedPrimer[] = [
     letterMapping: 'B = P',
     act: 'act-1',
     location: 'Besaid Village – Crusaders’ Lodge',
-    exactSpot: 'On the floor inside the Crusaders’ Lodge tent near the back.',
+    exactSpot: 'On the floor near the counter by the entrance to the Crusaders’ Lodge.',
     recovery: 'dark-aeon-gated',
     cutoffNote: 'Grab on Visit 1! Returning in Act 3 requires defeating Dark Valefor (800,000 HP).',
     checkId: 'primer-02',

@@ -1384,7 +1384,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     subCategory: 'Al Bhed Primer',
     effect: 'Translates Al Bhed letter mapping B = P. Collecting all 26 unlocks 99x Underdog’s Secret from Rin and the Master Linguist trophy!',
     cost: 'Key Item (Cannot be sold)',
-    sources: 'Besaid Village – Crusaders’ Lodge — On the floor inside the Crusaders’ Lodge tent near the back.',
+    sources: 'Besaid Village – Crusaders’ Lodge — on the floor near the counter by the entrance.',
     enemyIds: ['dark-valefor'],
     recovery: 'dark-aeon-gated',
     cutoffNote: 'Grab on Visit 1! Returning in Act 3 requires defeating Dark Valefor (800,000 HP).',

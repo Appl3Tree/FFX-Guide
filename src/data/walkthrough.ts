@@ -43,7 +43,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         hp: '2,200',
         weaknesses: 'None',
         steal: 'Grenade (common) / Grenade x3 (rare)',
-        drop: 'Power Sphere x2 (ONLY if Pincer Attack is NOT used)',
+        drop: 'Power Sphere ×2 (×4 on Overkill); none if you use Pincer Attack',
         overkillThreshold: '600',
         recommendedParty: 'Tidus, Rikku',
         tactics:
@@ -88,7 +88,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       'Swim east across Besaid Beach for Yuna’s Moon Crest, collect Primer II inside the Crusaders’ Lodge, clear Besaid Cloister WITH its Destruction Sphere treasure (Rod of Wisdom — mandatory for Anima!), and backtrack into Besaid Village immediately after leaving to grab Valefor’s second Overdrive (Energy Blast) from the dog.',
     directions: [
       'Besaid Beach: Swim east across the cove FIRST to the tucked-away shore alcove for Yuna’s Moon Crest, and open the western beach chest (by the boats/nets) for Antidote x2. After Wakka’s cutscene, talk to the Aurochs for free gifts: Keepa (x2 -> 200 Gil), Botta (2x Potion), Jassu (3x Potion), and Datto (x4 -> Hi-Potion).',
-      'Besaid Valley (Water Passage): Swim south along the west wall for a Phoenix Down chest, southeast into the elbow’s SW corner for a hidden Hi-Potion, and north past the bend for Antidote x2. ABILITY SPHERE NOTE: Piranhas here are your last repeatable source of Ability Spheres (rare drop) until Mi’ihen/Kilika — early grinding is unnecessary if you Overkill early bosses (Klikk, Kimahri, Echuilles), as Piranhas vanish permanently once you climb out of the water.',
+      'Besaid Valley: Swim south and dive by the west wall for a Phoenix Down. Swim southeast around the bend and look just north of its southwest corner for a hidden Hi-Potion. Follow the bend north for 2 Antidotes. Piranhas can rarely drop Ability Spheres and stop spawning once you climb out. If you’re running low, aim for an Overkill on the upcoming solo duel instead of grinding here.',
       'Besaid Village & Temple Setup: Grab Phoenix Down outside the SW shop tent, follow the narrow hidden west path (check mini-map!) to the ruined hut for 400 Gil, Hi-Potion & 2x Potion, and enter the NW Crusaders’ Lodge for Al Bhed Primer Vol. II on the floor near the counter. Visit Besaid Temple (inspect the robed statue right of the stairs), nap at Wakka’s east-central hut, then return to Besaid Temple for Cloister #1.',
       'CRITICAL EARLY BACKTRACK (Energy Blast): After clearing the Cloister, naming Valefor, and receiving Brotherhood + Map the next morning, step out of the village and IMMEDIATELY re-enter Besaid Village! Speak to the SW shopkeeper about her dog, then enter the NE weaver’s tent and examine the dog to unlock Valefor’s 2nd Overdrive, Energy Blast (must be done before Act 3 to avoid Dark Valefor!).',
       'Promontory, Kimahri Duel & Pier Parting Gifts: Ascend Village Slope (rotate every hero in combat so all earn AP), save at Promontory, and Overkill Kimahri (750 HP; Cheer x5 + Spiral Cut >= 300 dmg = 4x Ability Spheres!). Optionally pop back into Besaid Village now that the Equipment Shop opened, beat the two scripted Garuda tutorials on Waterfall Way (Valefor & Wakka Dark Attack), and BEFORE boarding the S.S. Liki speak to EVERY pier villager for parting gifts: man in green (Ether), woman in maroon skirt (talk x2 -> 3x Phoenix Down), priest (Seeker’s Ring [HP +10%] for Yuna), shirtless man (400 Gil), and little boy (talk x2 -> Remedy).',
@@ -100,7 +100,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       'Doorway Recovery: Step through the opened door and IMMEDIATELY remove the Glyph Sphere back out of the door recess before walking down the corridor.',
       'Corridor Recess #1 (Destruction Sphere Reveal): Walk down the hallway and insert the Glyph Sphere into the FIRST recess on the left wall — the wall slides open to reveal the Destruction Sphere (leave it parked there for now).',
       'Corridor Pedestal & Besaid Sphere: Continue down the hall to the pedestal, touch the glowing symbols on the wall directly OPPOSITE the pedestal to open an alcove, pick up the Besaid Sphere inside, and insert the Besaid Sphere into the pedestal (the wall disappears and Tidus pushes the pedestal into the main chamber).',
-      'STOP — DO NOT PUSH THE PEDESTAL ONTO THE FLOOR GLYPH YET! Pushing it onto the center floor glyph immediately ends the trial via cutscene and locks the Rod of Wisdom behind Dark Valefor (800,000 HP)! Instead, walk back up the corridor, pick up the Destruction Sphere from the alcove opened by the Glyph Sphere, return and insert the Destruction Sphere into the vacated Besaid Sphere recess (opposite the pedestal), and follow the hallway to the far end to open the newly revealed chest for Rod of Wisdom (1 of 6 required for Anima!).',
+      'Before pushing the pedestal onto the final floor glyph, go back for the Destruction Sphere. Put it in the recess opposite the pedestal and follow the hallway to the end. Open the Rod of Wisdom chest: it counts toward Anima. Finishing the trial first locks you out of the chest until late in the game. The early Jecht Sphere backtrack does not reopen the trial.',
       'Exit & Complete: Return to the main chamber and push the pedestal (still holding the Besaid Sphere) onto the glowing floor glyph in the center to finish Besaid Cloister and unlock The Right Thing trophy.',
     ],
     destructionSphereReward: 'Rod of Wisdom (Yuna) — 1 of 6 required for Anima!',
@@ -126,6 +126,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         location: 'Besaid Beach – Eastern Cove Alcove',
         category: 'crest',
         recovery: 'revisitable',
+        note: 'If you miss it now, return to the beach from the dock. You do not have to enter the village or fight Dark Valefor.',
       },
       {
         id: 'primer-02',
@@ -161,18 +162,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-besaid-departure',
-      title: 'Besaid First-Visit Safety Gate (Avoid Dark Valefor!)',
+      title: 'Before leaving Besaid Village',
       warning:
-        'In FFX HD Remaster, Dark Valefor (800,000 HP) blocks Besaid Village once you return via Airship in Act 3. Confirm Primer II, Besaid’s Destruction Sphere (Rod of Wisdom), and Valefor’s Energy Blast inside the village (plus Moon Crest on the beach) BEFORE boarding the ferry!',
+        'Open the Rod of Wisdom chest before finishing the trials. Pick up Primer II and teach Valefor Energy Blast before boarding the ferry. On later airship returns in HD Remaster and PS2 PAL/International, Dark Valefor guards the village—not the beach.',
       recovery: 'dark-aeon-gated',
       isPermanentPonr: false,
-      requiredCheckIds: [
-        'primer-02',
-        'cloister-besaid',
-        'aeon-valefor',
-        'crest-moon',
-        'pickup-valefor-energy-blast',
-      ],
+      requiredCheckIds: ['primer-02', 'cloister-besaid', 'pickup-valefor-energy-blast'],
     },
     linkedPrimerIds: ['primer-02'],
     linkedAchievementIds: ['ach-the-right-thing'],
@@ -837,18 +832,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-besaid-jecht-backtrack',
-      title: 'Besaid Jecht Sphere & Valefor Backtrack Window (Pre-Dark Valefor)',
+      title: 'Besaid Village backtrack after Spherimorph',
       warning:
-        'This is your last stress-free window to walk back to Besaid Village without facing Dark Valefor (800,000 HP) in Act 3. Grab Jecht Sphere #2 (and confirm Primer II, Besaid’s Destruction Sphere & Energy Blast) before entering Macalania Temple!',
+        'Before heading to Lake Macalania, return to Besaid Village for Jecht Sphere #2 and any missed Primer II or Energy Blast. The Cloister is still closed on this trip. If you missed the Rod of Wisdom, return after the Highbridge scene and defeat Dark Valefor in editions that include it.',
       recovery: 'dark-aeon-gated',
       isPermanentPonr: false,
-      requiredCheckIds: [
-        'jecht-01',
-        'jecht-02',
-        'primer-02',
-        'cloister-besaid',
-        'pickup-valefor-energy-blast',
-      ],
+      requiredCheckIds: ['jecht-02', 'primer-02', 'pickup-valefor-energy-blast'],
     },
     linkedPrimerIds: ['primer-15'],
     linkedJechtSphereIds: ['jecht-01', 'jecht-02'],
