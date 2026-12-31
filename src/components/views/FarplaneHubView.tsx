@@ -696,7 +696,7 @@ export function FarplaneHubView({
           <div className="flex items-center gap-2">
             <Compass className="h-5 w-5 text-cyan-300" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold text-white">
-              Pilgrimage Route &amp; 10 PONR / Dark Aeon Guard Schematic
+              Pilgrimage Route &amp; 10 Cutoff / Dark Aeon Gates
             </h2>
           </div>
           <span className="font-mono text-xs text-cyan-200">

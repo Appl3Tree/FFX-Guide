@@ -552,7 +552,7 @@ export const BLITZBALL_PRIZE_TABLES: readonly BlitzballPrizeRow[] = [
   {
     competition: 'league',
     placement: '1st Place',
-    pool: "15% each: Megalixir, Three Stars, Fortune Sphere, Underdog's Secret · 10% each: Dark Matter, Lv. 1 Key Sphere, Return Sphere, Teleport Sphere (replaced by Wakka’s Attack Reels / Jupiter Sigil when eligible).",
+    pool: "15% each: Megalixir, Three Stars, Fortune Sphere, Underdog's Secret · 10% each: Dark Matter, Lv. 1 Key Sphere, Return Sphere, Teleport Sphere (replaced by Wakka’s Status Reels [250+ battles] / Jupiter-Mercury Sigil [50% odds after Aurochs Reels] when eligible).",
   },
   {
     competition: 'league',
@@ -572,7 +572,7 @@ export const BLITZBALL_PRIZE_TABLES: readonly BlitzballPrizeRow[] = [
   {
     competition: 'tournament',
     placement: '1st Place',
-    pool: '30% each: Tech (Jecht Shot 2 / Aurochs Spirit when eligible), X-Potion, Elixir · 5% each: Hi-Potion, Remedy (replaced by Wakka’s Status/Aurochs Reels when eligible).',
+    pool: '30% each: Tech (Jecht Shot 2 / Aurochs Spirit when eligible), X-Potion, Elixir · 5% each: Hi-Potion, Remedy (replaced by Wakka’s Attack Reels / Aurochs Reels [450+ battles] when eligible).',
   },
   {
     competition: 'tournament',

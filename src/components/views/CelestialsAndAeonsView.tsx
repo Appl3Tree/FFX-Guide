@@ -321,7 +321,7 @@ export function CelestialsAndAeonsView({
                   monoTag="CHOCOBO MASTER"
                   label="Remiem Temple Chocobo Race: 5-Chest Win (Three Stars x60)"
                   badge={<RecoveryBadge status="revisitable" compact />}
-                  subtitle="Open 5 chests without touching poles and finish ahead of the opponent for the Chocobo Master trophy (4 chests = 30x Pendulum, 3 chests = 30x Wings to Discovery)."
+                  subtitle="Open 5 chests and finish ahead of the opponent for the Chocobo Master trophy (0 pole hits also awards 60x Three Stars; 4 chests = 30x Pendulum, 3 chests = 30x Wings to Discovery)."
                 />
               </div>
 

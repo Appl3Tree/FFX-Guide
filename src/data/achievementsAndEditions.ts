@@ -77,7 +77,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     cutoffNote:
       'ONLY TRUE PERMANENT TROPHY MISSABLE! Primers XIX, XX, XXI (Al Bhed Home) and XXII (Bevelle Priests’ Passage) vanish forever if skipped (only cross-save Compilation Spheres can recover them).',
     roadmapTip:
-      'Follow the Home and Bevelle PONR gates strictly. Grabbing all 26 also lets Rin gift 99x Underdog’s Secret aboard the Airship.',
+      'Follow the Home and Bevelle cutoff gates strictly. Grabbing all 26 also lets Rin gift 99x Underdog’s Secret aboard the Airship.',
     linkedView: 'party',
     checkId: 'ach-master-linguist',
   },
@@ -190,7 +190,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     grade: 'bronze',
     xboxGamerscore: 10,
     recovery: 'revisitable',
-    roadmapTip: 'Pick up Primer I at the rear of the Al Bhed Salvage Ship in Step 1.',
+    roadmapTip: 'Pick up Primer I in the northeast corner of the Al Bhed Salvage Ship deck in Step 1.',
     linkedView: 'party',
     checkId: 'ach-speaking-in-tongues',
   },

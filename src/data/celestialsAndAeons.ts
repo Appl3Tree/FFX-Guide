@@ -140,7 +140,7 @@ export const CELESTIAL_WEAPONS: readonly CelestialWeaponEntry[] = [
     sigilNamePs: 'Jupiter Sigil',
     sigilNameXboxSwitch: 'Mercury Sigil',
     weaponLocation:
-      'Luca – Café. Finish 3rd or higher in a Blitzball Tournament, win a League, or accumulate 100+ Blitzball wins, then speak to the bartender while carrying the Celestial Mirror.',
+      'Luca – Café. Win a Blitzball Tournament (placing 3rd or higher in a Tournament also qualifies per FF Wiki/Jegged; winning Tournament #1 for Attack Reels unlocks it cleanly), then speak to the bartender while carrying the Celestial Mirror.',
     crestLocation:
       'Luca Stadium – Basement A (Besaid Aurochs’ Locker Room). Inspect the row of lockers after departing Luca for Mi’ihen Highroad (or any time afterward).',
     sigilMethod:
@@ -176,7 +176,7 @@ export const CELESTIAL_WEAPONS: readonly CelestialWeaponEntry[] = [
     weaponLocation:
       'Baaj Temple (Airship Search X: 11–16, Y: 57–63, e.g. 12, 57). Defeat Geosgaeno underwater, then dive into the submerged southern alcove and press confirm against the hidden chest.',
     crestLocation:
-      'Guadosalam – The Farplane. Open the chest tucked on the left side of the Farplane overlook (available after Macalania events or post-Airship).',
+      'Guadosalam – The Farplane. Open the chest tucked on the left side of the Farplane overlook (available immediately upon re-entering the Farplane after your first story visit, or anytime in Act 3).',
     sigilMethod:
       'Dodge 200 consecutive lightning strikes in the Thunder Plains without leaving the screen, getting hit, or reloading, then open the chest outside Rin’s Travel Agency.',
     minigameTips:

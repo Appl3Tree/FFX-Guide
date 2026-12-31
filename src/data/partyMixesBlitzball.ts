@@ -1251,7 +1251,7 @@ export const AL_BHED_PRIMERS: readonly AlBhedPrimer[] = [
     letterMapping: 'A = Y',
     act: 'act-1',
     location: 'Al Bhed Salvage Ship – Deck',
-    exactSpot: 'Far rear of the Salvage Ship deck before diving into the ruins.',
+    exactSpot: 'Northeast corner of the Salvage Ship deck before diving into the ruins.',
     recovery: 'revisitable',
     spoilerSafeNote: 'If missed on the ship, moves to Bikanel – Sanubia Desert (northeast of the Oasis).',
     checkId: 'primer-01',
@@ -1454,10 +1454,10 @@ export const AL_BHED_PRIMERS: readonly AlBhedPrimer[] = [
     letterMapping: 'S = C',
     act: 'act-2',
     location: 'Al Bhed Home – Exterior Entrance',
-    exactSpot: 'Left side of the plaza outside Home before stepping through the front doors.',
+    exactSpot: 'Western (left) wall of the plaza outside Home (remains reachable by walking back outside until passing the northwest/Save Sphere Sanctum doorway).',
     recovery: 'permanent-missable',
     cutoffNote:
-      'PERMANENTLY MISSABLE! Home is destroyed forever after this visit. Only cross-save Al Bhed Compilation Spheres can import a missed XIX–XXII from another save file.',
+      'PERMANENTLY MISSABLE! Final cutoff is the northwest/Save Sphere doorway into the Summoners’ Sanctum — Home is destroyed forever afterward (only cross-save Compilation Spheres can import a missed XIX–XXII).',
     checkId: 'primer-19',
   },
   {

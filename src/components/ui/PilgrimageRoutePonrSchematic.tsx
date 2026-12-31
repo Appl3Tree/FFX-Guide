@@ -329,7 +329,7 @@ export function PilgrimageRoutePonrSchematic({
           const badgeLabel = card.isSafe
             ? 'SAFE'
             : card.isPermanentPonr
-              ? 'PONR'
+              ? 'CUTOFF'
               : card.isDarkAeonGated
                 ? 'DARK AEON'
                 : 'GATE';

@@ -798,7 +798,7 @@ export const DARK_AEONS: readonly DarkAeonEntry[] = [
     order: 3,
     name: 'Dark Ixion (2 Wins Required)',
     location: 'Thunder Plains – North (near tower) -> Thunder Plains – North (central)',
-    trigger: 'Speak to the Guado monk beside a northern lightning tower (Win #1), then touch the glowing sphere further north (Win #2).',
+    trigger: 'Speak to the lone soldier at the foot of a northern lightning tower (Win #1), then run to the lightning-strike spot further north (Win #2; leaving Thunder Plains resets Win #1!).',
     fightsRequired: 2,
     hp: '1,200,000 (each battle)',
     blocksContent: 'Optional voluntary encounter; does not block Thunder Plains traversal.',
@@ -1221,7 +1221,7 @@ export const TOWN_SHOPS: readonly TownShop[] = [
     act: 'act-1',
     shopKind: 'mixed',
     items: [
-      { name: 'Luca Theater Movie Spheres (#1–50)', price: 5000, note: '50 Movie Spheres x 5,000 Gil = 250,000 Gil (Movie #41–50 unlock ONLY after entering Inside Sin — grab before Tower of the Dead PONR!).' },
+      { name: 'Luca Theater Movie Spheres (#1–50)', price: 5000, note: '50 Movie Spheres x 5,000 Gil = 250,000 Gil (Movie #41–50 unlock ONLY after entering Inside Sin — grab before the Tower of the Dead Point of No Return!).' },
       { name: 'Luca Theater Music Spheres (#1–68 + Bonus #69–71)', price: 2000, note: '68 Music Spheres x 2,000 Gil = 136,000 Gil + 3 bonus Music Spheres (#69–71) sold as a 40,000 Gil set = 71 Music Spheres (426,000 Gil grand total for Theater Enthusiast!).' },
       { name: 'Early Pilgrimage Status Cures (Soft / Antidote / Eye Drops / Echo Screen)', price: 50, note: 'Stock before Thunder Plains & Macalania status enemies.' },
     ],
