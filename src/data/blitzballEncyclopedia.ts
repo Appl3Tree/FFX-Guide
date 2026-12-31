@@ -85,7 +85,7 @@ export const BLITZBALL_TECHNIQUES: readonly BlitzballTechniqueEntry[] = [
     group: 'status-shot',
     hpCost: '45',
     acquisition: 'Techcopy',
-    effect: 'SH +3. Can put the goalie to sleep on contact.',
+    effect: 'SH +3. If the goalie touches the ball, there is a 30% chance of Sleep (some guides list 40%).',
   },
   {
     id: 'bt-nap-shot-2',
@@ -198,6 +198,7 @@ export const BLITZBALL_TECHNIQUES: readonly BlitzballTechniqueEntry[] = [
   {
     id: 'bt-wither-pass-3',
     name: 'Wither Pass 3',
+    hpCost: '400 HP (some guides list 440)',
     group: 'status-pass',
     acquisition: 'Techcopy',
     effect: 'PA +7. On contact, it halves the defender’s EN, AT, or BL (100% chance).',
@@ -501,6 +502,7 @@ export const BLITZBALL_TECHNIQUES: readonly BlitzballTechniqueEntry[] = [
   {
     id: 'bt-good-morning',
     name: 'Good Morning!',
+    hpCost: '80 HP (some guides list 180)',
     group: 'passive',
     acquisition: 'Prize',
     effect: 'After waking from Sleep, there’s a 50% chance that all stats except HP and Speed rise to 99.',

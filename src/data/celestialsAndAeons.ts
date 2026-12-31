@@ -140,7 +140,7 @@ export const CELESTIAL_WEAPONS: readonly CelestialWeaponEntry[] = [
     sigilNamePs: 'Jupiter Sigil',
     sigilNameXboxSwitch: 'Mercury Sigil',
     weaponLocation:
-      'Win a Blitzball Tournament. Your first win can also earn Attack Reels. Take the Celestial Mirror to the bartender in Luca Café to get World Champion.',
+      'Place third or higher in a Blitzball tournament, then show the Celestial Mirror to the bartender in Luca Café to get World Champion. Win the tournament if you also want Attack Reels when it is the first-place prize.',
     crestLocation:
       'Luca Stadium – Basement A (Besaid Aurochs’ Locker Room). Inspect the row of lockers after departing Luca for Mi’ihen Highroad (or any time afterward).',
     sigilMethod:
@@ -420,7 +420,7 @@ export const AEONS: readonly AeonEntry[] = [
     cutoffNote:
       'Dialogue choice is PERMANENT on that save file! Always pick Option 3 ("To defeat the most powerful of enemies") for boss Zanmato math. Re-entering the cave after recruiting him spawns Dark Yojimbo.',
     yojimboNotes:
-      'Option 3 starts at 250,000 Gil (HiringMod = 1, ZanmatoRes = 0.8 for ZL 1–3, 0.4 for ZL 4–6 superbosses). Wait 5–8s before bids 2–4. Minimum haggle: 190,350 Gil (125,001 -> 112,501 -> 141,751 -> accept 190,350) or 178,931 Gil (125,001 -> 157,501 -> 148,051 -> offer 178,931 at 90% of 198,810). Compatibility (0–255, starts 128): 0 Gil -20, KO -10, Turn-1 Dismiss -3, Daigoro -1, Kozuka 0, Single Wakizashi +1, AoE Wakizashi +3, Zanmato +4. Paid Motivation = (floor(Compat/10) + floor(log2(Gil/4))*4) * HiringMod * ZanmatoRes + Overdrive(+20) + rand(0..63); >= 80 triggers Zanmato! Payment scales strictly on powers of 2 (64, 128, 256, 512, 1,024, 4,096, 16,384, 65,536).',
+      'Option 3 starts at 250,000 Gil (HiringMod = 1, ZanmatoRes = 0.8 for ZL 1–3, 0.4 for ZL 4–6 superbosses). Wait 5–8s before bids 2–4. Exact minimum haggle: 178,931 Gil (250,000 ask -> offer 125,001 -> 225,000 -> offer 157,501 -> 211,500 -> offer 148,051 -> 198,810 -> offer 178,931 at 90%, waiting 5–8s before each counteroffer; or 125,001 -> 112,501 -> 141,751 -> accept his 190,350 Gil ask as a looser ~190k–197k buffer). Compatibility (0–255, starts 128): 0 Gil -20, KO -10, Turn-1 Dismiss -3, Daigoro -1, Kozuka 0, Single Wakizashi +1, AoE Wakizashi +3, Zanmato +4. Paid Motivation = (floor(Compat/10) + floor(log2(Gil/4))*4) * HiringMod * ZanmatoRes + Overdrive(+20) + rand(0..63); >= 80 triggers Zanmato! Payment scales strictly on powers of 2 (64, 128, 256, 512, 1,024, 4,096, 16,384, 65,536).',
     checkId: 'aeon-yojimbo',
   },
   {
@@ -472,7 +472,7 @@ export const YOJIMBO_GUIDE = {
   recommendedChoice: 'Option 3: "To defeat the most powerful of enemies"',
   hagglePathStandard: '250,000 ask -> 125,001 -> 112,501 -> 141,751 -> accept 190,350 Gil',
   hagglePathAggressive:
-    '250,000 ask -> 125,001 -> 157,501 -> 148,051 -> offer 178,931 Gil (90% of 198,810)',
+    '250,000 ask -> 125,001 -> 157,501 -> 148,051 -> offer 178,931 Gil (90% of 198,810 — wait 5–8s before each bid)',
   formula:
     'Motivation = (floor(Compat / 10) + floor(log2(Payment / 4)) * 4) * HiringMod * ZanmatoRes + OverdriveBonus(+20) + rand(0..63)',
   zanmatoThreshold: 80,

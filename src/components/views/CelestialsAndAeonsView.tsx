@@ -575,11 +575,11 @@ export function CelestialsAndAeonsView({
                     <strong>Dialogue:</strong> {YOJIMBO_GUIDE.recommendedChoice}
                   </p>
                   <p className="text-ink-secondary">
-                    <strong className="text-ink">Standard Min (190,350 Gil):</strong>{' '}
+                    <strong className="text-ink">Buffer Ask (190,350 Gil):</strong>{' '}
                     <span className="font-mono">{YOJIMBO_GUIDE.hagglePathStandard}</span>
                   </p>
                   <p className="text-ink-secondary">
-                    <strong className="text-ink">Aggressive Min (178,931 Gil):</strong>{' '}
+                    <strong className="text-ink">Exact Floor (178,931 Gil):</strong>{' '}
                     <span className="font-mono">{YOJIMBO_GUIDE.hagglePathAggressive}</span>
                   </p>
                   <p className="pt-1 font-mono text-[11px] text-aqua">

@@ -2064,7 +2064,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     subCategory: 'Celestial Weapon',
     effect: 'Ultimate defense-ignoring Celestial Weapon for Wakka. Upgrade with Jupiter Crest/Mercury Crest + Jupiter Sigil/Mercury Sigil at Macalania Crystal Altar for Break Damage Limit + full 4-slot abilities.',
     cost: 'Unique Treasure (Celestial Mirror)',
-    sources: 'Win a Blitzball Tournament, then show the Celestial Mirror to the bartender in Luca Café.',
+    sources: 'Place third or higher in a Blitzball tournament, then show the Celestial Mirror to the bartender in Luca Café.',
     recovery: 'revisitable',
     checkId: 'celestial-world-champion',
   },

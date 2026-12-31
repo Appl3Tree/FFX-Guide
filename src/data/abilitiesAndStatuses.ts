@@ -823,6 +823,7 @@ export const SPHERE_GRID_ABILITIES: readonly SphereGridAbilityEntry[] = [
     edition: 'all',
     aeonTeachItem: 'Ability Sphere',
     aeonTeachQty: 10,
+    aeonDefaults: 'No Aeon starts with Scan',
     effect: 'Shows an enemy’s HP, elemental strengths and weaknesses, status immunities, and a battle tip. It also marks the enemy as scanned.',
   },
   {
@@ -1297,7 +1298,7 @@ export const SPHERE_GRID_ABILITIES: readonly SphereGridAbilityEntry[] = [
     aeonTeachItem: 'Farplane Shadow',
     aeonTeachQty: 30,
     aeonDefaults: 'Anima, Mindy (AI)',
-    effect: 'Attempts to instantly knock out one target. It doesn’t work on a target with Zombie.',
+    effect: 'Attempts to knock out one target. Base accuracy is 100% before resistance (reported; some guides list 80%). It fails against Zombie and targets immune to Death.',
   },
   {
     id: 'ab-drain',
@@ -1671,7 +1672,7 @@ export const STATUS_EFFECTS: readonly StatusEffectEntry[] = [
     id: 'st-silence',
     name: 'Silence',
     polarity: 'negative',
-    effect: 'Blocks White Magic and Black Magic commands. You can still use Overdrives.',
+    effect: 'Blocks White Magic, Black Magic, and the regular Summon command. Yuna can still use Grand Summon.',
     cure: 'Echo Screen, Esuna, Remedy, Al Bhed Potion, or KO.',
     ribbonBlocked: true,
     notes: 'Blocked by Silenceproof and Ribbon.',
