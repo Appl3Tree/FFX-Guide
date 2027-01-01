@@ -10,7 +10,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     psSteamOnly: true,
     recovery: 'permanent-missable',
     cutoffNote:
-      'PS3/PS4/PS5/Vita Platinum and Steam FFX meta-achievement (absent on Xbox 67-achievement bundle & Switch). Blocked only if Primers XIX–XXII are missed.',
+      'PS3/PS4/PS5/Vita Platinum and Steam FFX overall completion achievement (absent on Xbox 67-achievement bundle & Switch). Blocked only if Primers XIX–XXII are missed.',
     roadmapTip:
       'Unlocks automatically once all 33 other FFX trophies are earned. On Steam, F1–F5 & ESC boosters do NOT disable achievements.',
     linkedView: 'trophies',
@@ -102,7 +102,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     xboxGamerscore: 15,
     recovery: 'revisitable',
     roadmapTip:
-      'Requires obtaining all 7 base Celestial Weapons with the Celestial Mirror — Crest/Sigil upgrades are NOT required to pop this trophy!',
+      'Requires obtaining all 7 base Celestial Weapons with the Celestial Mirror — Crest/Sigil upgrades are NOT required to unlock this trophy!',
     linkedView: 'celestials',
     checkId: 'ach-weapon-master',
   },
@@ -393,7 +393,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     grade: 'bronze',
     xboxGamerscore: 10,
     recovery: 'revisitable',
-    roadmapTip: 'Bribes accumulate across battles — a single Machea (450,000 Gil at 25x Max HP for 100% success and ~48–73 Chocobo Wings; 360,000 Gil at 20x has 75% odds) or Coeurl (150,000 Gil at 25x HP) bribe pops it instantly.',
+    roadmapTip: 'Bribes accumulate across battles — a single Machea (450,000 Gil at 25x Max HP for 100% success and ~48–73 Chocobo Wings; 360,000 Gil at 20x has 75% odds) or Coeurl (150,000 Gil at 25x HP) bribe unlocks it right away.',
     linkedView: 'arena',
     checkId: 'ach-under-the-table',
   },

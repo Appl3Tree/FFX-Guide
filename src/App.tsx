@@ -844,6 +844,10 @@ export default function App() {
                   <ArenaAndDarkAeonsView
                     checked={state.checked}
                     onToggleChecked={toggleChecked}
+                    sphereGridMode={sphereGridMode}
+                    onChangeSphereGridMode={(next) =>
+                      updatePreferences({ sphereGridMode: next })
+                    }
                     onNavigate={handleNavigate}
                     targetId={deepLink.targetId}
                     subTab={deepLink.subTab}

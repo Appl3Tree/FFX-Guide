@@ -696,6 +696,7 @@ for (const filePath of filesToScan) {
 for (const leafFile of [
   'src/data/bestiaryEncyclopedia.ts',
   'src/data/itemsEncyclopedia.ts',
+  'src/data/statMaxAndBribePlanner.ts',
 ]) {
   const runtimeImports = listRuntimeImports(leafFile);
   check(
@@ -717,7 +718,7 @@ for (const coreFile of [
   const runtimeImports = listRuntimeImports(coreFile);
   for (const spec of runtimeImports) {
     check(
-      !/bestiaryEncyclopedia|itemsEncyclopedia/i.test(spec),
+      !/bestiaryEncyclopedia|itemsEncyclopedia|statMaxAndBribePlanner/i.test(spec),
       `Cold-load violation: ${coreFile} statically imports '${spec}'`,
     );
   }
@@ -793,6 +794,7 @@ if (fs.existsSync(distIndexPath)) {
     'encyclopedia-bestiary',
     'encyclopedia-items',
     'encyclopedia-reference',
+    'stat-max-bribe-planner',
   ];
 
   // Check <link rel="modulepreload"> and <script src> tags in dist/index.html
@@ -866,6 +868,7 @@ if (fs.existsSync(distIndexPath)) {
       'encyclopedia-bestiary',
       'encyclopedia-items',
       'encyclopedia-reference',
+      'stat-max-bribe-planner',
     ]) {
       check(
         assetFiles.some((f) => f.startsWith(`${requiredLazy}-`) && f.endsWith('.js')),

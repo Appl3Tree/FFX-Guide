@@ -420,7 +420,7 @@ export const AEONS: readonly AeonEntry[] = [
     cutoffNote:
       'Dialogue choice is PERMANENT on that save file! Always pick Option 3 ("To defeat the most powerful of enemies") for boss Zanmato math. Re-entering the cave after recruiting him spawns Dark Yojimbo.',
     yojimboNotes:
-      'Option 3 starts at 250,000 Gil (HiringMod = 1, ZanmatoRes = 0.8 for ZL 1–3, 0.4 for ZL 4–6 superbosses). Wait 5–8s before bids 2–4. Exact minimum haggle: 178,931 Gil (250,000 ask -> offer 125,001 -> 225,000 -> offer 157,501 -> 211,500 -> offer 148,051 -> 198,810 -> offer 178,931 at 90%, waiting 5–8s before each counteroffer; or 125,001 -> 112,501 -> 141,751 -> accept his 190,350 Gil ask as a looser ~190k–197k buffer). Compatibility (0–255, starts 128): 0 Gil -20, KO -10, Turn-1 Dismiss -3, Daigoro -1, Kozuka 0, Single Wakizashi +1, AoE Wakizashi +3, Zanmato +4. Paid Motivation = (floor(Compat/10) + floor(log2(Gil/4))*4) * HiringMod * ZanmatoRes + Overdrive(+20) + rand(0..63); >= 80 triggers Zanmato! Payment scales strictly on powers of 2 (64, 128, 256, 512, 1,024, 4,096, 16,384, 65,536).',
+      'Option 3 starts at 250,000 Gil (full hiring multiplier, boss resistance 0.8 for standard bosses and 0.4 for Dark Aeons and Penance). Wait 5–8s before bids 2–4. Exact minimum haggle: 178,931 Gil (250,000 ask -> offer 125,001 -> 225,000 -> offer 157,501 -> 211,500 -> offer 148,051 -> 198,810 -> offer 178,931 at 90%, waiting 5–8s before each counteroffer; or 125,001 -> 112,501 -> 141,751 -> accept his 190,350 Gil ask as a comfortable ~190k–197k buffer). Compatibility (0–255, starts 128): 0 Gil -20, KO -10, Turn-1 Dismiss -3, Daigoro -1, Kozuka 0, Single Wakizashi +1, AoE Wakizashi +3, Zanmato +4. Motivation scales from (Compatibility + power-of-2 Gil tier: 64, 128, 256, 512, 1,024, 4,096, 16,384, 65,536) × boss resistance + Overdrive (+20) + a random roll from 0 to 63; reaching 80 triggers Zanmato!',
     checkId: 'aeon-yojimbo',
   },
   {
@@ -522,7 +522,7 @@ export const SPHERE_GRID_GUIDE = {
       totalNodes: 860,
       abilityNodes: 85,
       editableNodes: 775,
-      breakdown: '504 stat + 77 lock + 194 empty (+ 85 unremovable ability nodes)',
+      breakdown: '507 stat + 77 lock + 191 empty (+ 85 unremovable ability nodes)',
       bestFor:
         'Maximum stat headroom (99,999 HP + 255 Magic + 230 Luck) and guided classic party roles for first-time players.',
     },
@@ -597,16 +597,16 @@ export const SPHERE_GRID_GUIDE = {
     },
     {
       stat: 'HP & MP',
-      targetValue: '9,999 HP (meta) or 99,999 HP / 999 MP',
-      nodesNeeded: '25–30 HP (9,999) or 333 HP (99,999) / 25 MP',
+      targetValue: '9,999 HP (recommended) or 99,999 HP / 999 MP',
+      nodesNeeded: '0 new HP/MP spheres without Clear Spheres (native nodes exceed 9,999 HP & 999 MP), or 33 HP (9,999) / 333 HP (99,999) & 25 MP if clearing',
       arenaSource: 'Ironclad (HP +300) / Vidatu (MP +40)',
       mathNote:
         '9,999 HP comfortably clears all Dark Aeons, Nemesis, and Penance with Auto-Protect + Auto-Potion + Defense +20% and avoids long HP Sphere grinds.',
     },
     {
       stat: 'Magic',
-      targetValue: '255 (Standard) / 181+ (Expert, 99,999 HP setup)',
-      nodesNeeded: '63 (+4 nodes on Standard)',
+      targetValue: '255 (both grids fit 255 Magic even at 99,999 HP!)',
+      nodesNeeded: '63 (+4 nodes on Standard or Expert)',
       arenaSource: 'Jumbo Flan (Species Conquest — use Anima Pain / Doublecast Ultima)',
       mathNote: 'Optional for physical Quick Hit endgame; boosts Aeon magic, Doublecast Ultima, and Auto-Life healing.',
     },

@@ -54,3 +54,13 @@ Executed against `vite preview` (`http://127.0.0.1:4173/FFX-Guide/`) using manag
   - `PyreflySphereCrest.tsx` — crisp orbital pyrefly rings and Besaid sphere core in both Dark & Light themes at desktop and `390px` mobile widths
   - `PilgrimageRoutePonrSchematic.tsx` (`980×430`) — all 3 Act bands and all 10 PONR / Dark Aeon Guard cards inspected; zero text clipping, zero overlap, high-contrast `DARK AEON` / `PONR` / `GATE` badges
   - `SphereGridEndgameSchematic.tsx` (`980×410`) — all 7 power-loop stages and interactive `STANDARD · 860 / 775 EDIT` toggle pill inspected; generous horizontal margins on Stage 3 & Stage 5 subtitles, zero clipping or overlap
+
+---
+
+## 4. Tier 3 GameFAQs Deepening QA (`T3-10`, 2027-01-01)
+
+- **Automated Gates (Post-Final-Edit):** `tsc -b` (0 errors), `eslint .` (0 errors/warnings), `vitest run` (`5` test files, all tests passing including `tests/statMaxAndBribe.test.ts` validating 0-Clear-Sphere vs. Cleared-Grid math and all 24 Bribe rows), `audit:data` (209 progress IDs, 0 inline styles, `statMaxAndBribePlanner.ts` pure leaf verified), `audit:missables` (10 gates, 0 paradoxes), `audit:search` (`1,115` docs, 29 queries, 0 spoiler leaks), `vite build` + `dist/404.html` (`stat-max-bribe-planner` lazy chunk), `audit:data -- --dist` (`0 B` cold load for `stat-max-bribe-planner` + all 3 encyclopedias + `firebase`), and `audit-player-voice.mjs FFX-Guide --check` (`0 copy candidates`).
+- **4-Viewport Managed Chromium QA (`1440×900`, `1024×768`, `768×1024`, `390×844` — Dark & Light):**
+  - `0 px` horizontal overflow, `0` console errors, `0` uncaught page errors, `0` failed local requests across all 4 viewports in both Zanarkand Pyrefly Night (Dark) and Besaid Lagoon (Light).
+  - Verified **fresh-tab cold-chunk deep-link scroll & highlight** (`Arena Captures → Ctrl+K → #bribe-planner` and `Codex → Bestiary → Bribe Efficiency Table →` and `Ctrl+K → #arena-kilika-gil-loop` auto-opening disclosure): target element scrolled directly into viewport (`top < 200px`) with `.ff10-target-highlight` pulsing cleanly, and manual tab switches do not replay stale highlights.
+  - Verified 0-Clear-Sphere node budgets (`137/268` Standard Balanced, `155/277` Expert Balanced, `0` new HP/MP spheres), `720/720` Expert BHPL fit, `"Master Tonberry"` search hit in Bribe table, and Bestiary `Ghost` (`9,999 HP`, `249,975 Gil`) & `Mech Leader` (`92,500 Gil`).

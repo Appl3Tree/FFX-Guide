@@ -71,3 +71,20 @@ Independent read-only reviews were executed by `FfxReviewer` (`reviewer` — Pas
   - **Fix:** Removed `aria-pressed` from all navigation & mode `<g role="button">` elements in `PilgrimageRoutePonrSchematic.tsx` and `SphereGridEndgameSchematic.tsx` (status is conveyed directly via `aria-label`).
 - **`[P6-3]` (Low — Resolved):** `CheckBoxRow` used draft `aria-description` instead of standard `aria-describedby`.
   - **Fix:** Switched to `aria-describedby={`${id}-disabled-reason`}` bound to the rendered error `<p>` in `CheckBoxRow.tsx`, and grouped Customize filter chips in labeled `role="group"` containers.
+
+---
+
+## Tier 3 GameFAQs Deepening Review (`T3-10`, 2027-01-01)
+
+Ran independent `reviewer` (`FFXDeepReview`) and `security-reviewer` (`FFXSecReview`) passes plus cold-load Suspense navigation diagnosis:
+
+- **`FFXSecReview` (Application Security):** **0 security findings (`[]`)** — zero XSS/DOM sinks, zero inline `style=` under strict `style-src 'self'` CSP, `firestore.rules` & 209 canonical `progressIds.ts` keys untouched, pure leaf `stat-max-bribe-planner` chunk strictly `0 B` cold load.
+- **Cold-Load Suspense Anchor Race Fix (`skill://diagnose`):** Reproduced cold-chunk jump from Arena Captures → `Ctrl+K` → `#bribe-planner` (`scrollY: 0, hasHighlightClass: false`); moved `useTargetHighlight` directly inside `StatMaxAndBribePanel.tsx`, gated parent highlight off for planner targets, tracked `plannerDeepLink` state cleanly in `ArenaAndDarkAeonsView.tsx` (preventing stale scroll hijack on manual tab switch), and auto-opened `#arena-kilika-gil-loop` on deep-link.
+- **`FFXDeepReview` (Full-Stack, Math, Fact-Check & UX/A11y):** Surfaced 1 High, 4 Medium, and 2 Low findings — **all 7 remediated and re-verified**:
+  1. **[High]** Implemented `computePresetFarmingPlan()` separating 0-Clear-Sphere `9,999 HP` math (`268`/`277` openable slots, `0` new HP/MP spheres from native `+200 HP` / `+20/+40 MP`, `137`–`169` total new purple spheres) from Cleared-Grid `99,999 HP` BHPL math (`720` nodes, `33` HP nodes for `9,999 HP` cleared reference), and synced `celestialsAndAeons.ts:601`.
+  2. **[Medium]** Corrected `threshold-luck-114` (`Dark Sandy` `80 Luck / 100 Evasion` requires `155 Luck` below 230 Acc or `Aim ×5`; `23+` native Acc covers Valefor/Ifrit).
+  3. **[Medium]** Rendered `secondaryTargetNote` (exposing `Master Tonberry` repeatable Pendulum Bribe, `Great Malboro`, `Alcyone`, `Epaaj`) + added it to search matching + added `Open Arena Alternative` and Kilika jumpstart Arena links in `StatMaxAndBribePanel.tsx`.
+  4. **[Medium]** Replaced nonexistent `border-hairline` with `ff10-divider`, removed duplicate `<details>` top borders, added `ff10-details-chevron` and `shrink-0` to disclosure icons, switched `text-cyan-400` → `text-aqua`, and switched Sphere Grid mode switcher to clean `role="group"` + `aria-pressed`.
+  5. **[Medium]** Fixed `partyMixesBlitzball.ts:293` (`all-enemies` Tornado) and synced `enemy-ghost.tactics` (`249,975 Gil`) & `enemy-land-worm.tactics` (`2,000,000 Gil`) to 25× HD Remaster prices.
+  6. **[Low]** Qualified `230 Luck` Overdrive critical-hit claims (crit-capable Overdrives like Blitz Ace/Bushido; Wakka's Attack Reels & Aeon Overdrives cannot crit).
+  7. **[Low]** Updated Ultima Weapon 99-cap average (`~93.8`), added `Land Worm` Inside Sin PONR warning, cleaned `step-22.title` (`12-Chest Luck`), parenthesized Yojimbo motivation formula, and added `statMaxAndBribePlanner.ts` / `stat-max-bribe-planner` to `scripts/audit-data.mjs` leaf & `--dist` cold-load guards.

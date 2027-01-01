@@ -798,9 +798,19 @@ export function CelestialsAndAeonsView({
                   Endgame Stat-Maxing &amp; Arena Power Loop
                 </h2>
               </div>
-              <span className="font-mono text-xs text-cyan-200">
-                Click any stage or the Grid Mode pill to jump or switch layouts
-              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigate({
+                    view: 'arena',
+                    subTab: 'planner',
+                    targetId: 'stat-max-planner',
+                  })
+                }
+                className="ff10-btn py-1 text-xs"
+              >
+                Open Full Stat-Max &amp; Bribe Planner →
+              </button>
             </div>
             <div className="p-4">
               <SphereGridEndgameSchematic

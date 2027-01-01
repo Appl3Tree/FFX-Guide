@@ -111,7 +111,7 @@ export const PARTY_HEROES: readonly PartyHero[] = [
   {
     id: 'hero-wakka',
     name: 'Wakka',
-    role: 'Ranged Status Striker & Endgame DPS King',
+    role: 'Ranged Status Striker & Top Late-Game Damage Dealer',
     overdriveCategory: 'Slots (4)',
     weaponType: 'Blitzballs',
     armorType: 'Armguards',
@@ -141,7 +141,7 @@ export const PARTY_HEROES: readonly PartyHero[] = [
         rank: 4,
         unlockRequirement: 'Win 1st Place in a Blitzball Tournament (no battle count required).',
         inputOrMechanic: 'Land 2 Hits on all 3 reels (2-2-2 doubles total to 12 hits!).',
-        effect: 'Up to 12 physical hits (1,199,988 max damage) — the highest-DPS Overdrive in FFX.',
+        effect: 'Up to 12 physical hits (1,199,988 max damage) — the highest-damage Overdrive in FFX.',
         recovery: 'revisitable',
         checkId: 'od-attack-reels',
       },
@@ -153,7 +153,7 @@ export const PARTY_HEROES: readonly PartyHero[] = [
         rank: 4,
         unlockRequirement: '250+ cumulative battles -> 1st Place in Blitzball League (after Attack Reels).',
         inputOrMechanic: 'Skull (Dark/Silence/Sleep/Poison), Down Arrow (Full Break), Clock (Petrify / Delay).',
-        effect: 'Multi-status debuff barrage; Down Arrow inflicts Full Break.',
+        effect: 'Multi-status ailment barrage; Down Arrow inflicts Full Break.',
         recovery: 'revisitable',
         checkId: 'od-status-reels',
       },
@@ -290,7 +290,7 @@ export const PARTY_HEROES: readonly PartyHero[] = [
         rank: 7,
         unlockRequirement: 'Collect all 10 Jecht / Auron / Braska Spheres.',
         inputOrMechanic: 'Cross, Right, R1, Left, Triangle.',
-        effect: '2-hit AoE physical tornado in HD Remaster (pops Messenger from the Past).',
+        effect: '2-hit all-enemies physical tornado in HD Remaster (earns Messenger from the Past).',
         recovery: 'dark-aeon-gated',
         cutoffNote:
           'Besaid Village’s Jecht Sphere (jecht-02) is blocked by Dark Valefor if not grabbed before Act 3.',
@@ -474,7 +474,7 @@ export const OVERDRIVE_MODES: readonly OverdriveModeEntry[] = [
     no: 14,
     name: 'Ally',
     trigger: 'Start of character’s own turn',
-    gaugeFormula: '3% per turn (nerfed from 4% in original JP PS2)',
+    gaugeFormula: '3% per turn (reduced from 4% in original JP PS2)',
     turnsToLearn: { tidus: 600, yuna: 500, auron: 450, kimahri: 300, wakka: 350, lulu: 480, rikku: 320 },
   },
   {
@@ -490,7 +490,7 @@ export const OVERDRIVE_MODES: readonly OverdriveModeEntry[] = [
     no: 16,
     name: 'Daredevil',
     trigger: 'Start of turn while in Critical (yellow) HP',
-    gaugeFormula: '5% per turn (nerfed from 16% in original JP PS2)',
+    gaugeFormula: '5% per turn (reduced from 16% in original JP PS2)',
     turnsToLearn: { tidus: 170, yuna: 90, auron: 260, kimahri: 200, wakka: 140, lulu: 150, rikku: 110 },
   },
   {

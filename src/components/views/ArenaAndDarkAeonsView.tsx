@@ -1,4 +1,6 @@
 import {
+  Suspense,
+  lazy,
   useEffect,
   useId,
   useMemo,
@@ -22,26 +24,35 @@ import {
   PENANCE_DOSSIER,
 } from '../../data/arenaAndSuperbosses';
 import { useTargetHighlight } from '../../hooks/useTargetHighlight';
-import type { NavigationTarget } from '../../types/guide';
+import type { NavigationTarget, SphereGridMode } from '../../types/guide';
 import { CheckBoxRow } from '../ui/CheckBoxRow';
 import { RecoveryBadge } from '../ui/RecoveryBadge';
+
+const LazyStatMaxAndBribePanel = lazy(() =>
+  import('./StatMaxAndBribePanel').then((m) => ({
+    default: m.StatMaxAndBribePanel,
+  })),
+);
 
 export interface ArenaAndDarkAeonsViewProps {
   checked: Record<string, boolean>;
   onToggleChecked: (id: string, value?: boolean) => void;
+  sphereGridMode: SphereGridMode;
+  onChangeSphereGridMode: (mode: SphereGridMode) => void;
   onNavigate: (target: NavigationTarget) => void;
   targetId?: string;
   subTab?: string;
   navNonce?: number;
 }
 
-type ArenaTab = 'captures' | 'creations' | 'dark-aeons';
+type ArenaTab = 'captures' | 'creations' | 'dark-aeons' | 'planner';
 type CreationFilter = 'all' | 'area' | 'species' | 'original' | 'stat-farmer';
 
 const TABS: readonly { readonly id: ArenaTab; readonly label: string }[] = [
   { id: 'captures', label: '13 Capture Regions (102 Fiends)' },
   { id: 'creations', label: '35 Arena Creations' },
   { id: 'dark-aeons', label: '8 Dark Aeons & Penance' },
+  { id: 'planner', label: 'Stat-Max & Bribe Planner' },
 ];
 
 const STAT_FARMER_IDS = new Set([
@@ -64,12 +75,15 @@ const STAT_FARMER_IDS = new Set([
 function normalizeSubTab(raw?: string): ArenaTab {
   if (raw === 'creations') return 'creations';
   if (raw === 'dark-aeons' || raw === 'penance') return 'dark-aeons';
+  if (raw === 'planner' || raw === 'stat-max' || raw === 'bribe') return 'planner';
   return 'captures';
 }
 
 export function ArenaAndDarkAeonsView({
   checked,
   onToggleChecked,
+  sphereGridMode,
+  onChangeSphereGridMode,
   onNavigate,
   targetId,
   subTab,
@@ -77,6 +91,14 @@ export function ArenaAndDarkAeonsView({
 }: ArenaAndDarkAeonsViewProps) {
   const [activeTab, setActiveTab] = useState<ArenaTab>(() =>
     normalizeSubTab(subTab),
+  );
+  const [plannerDeepLink, setPlannerDeepLink] = useState<{
+    targetId?: string;
+    nonce?: number;
+  }>(() =>
+    normalizeSubTab(subTab) === 'planner'
+      ? { targetId, nonce: navNonce }
+      : {},
   );
   const [creationFilter, setCreationFilter] = useState<CreationFilter>('all');
   const [creationQuery, setCreationQuery] = useState('');
@@ -86,7 +108,13 @@ export function ArenaAndDarkAeonsView({
 
   useEffect(() => {
     if (subTab) {
-      setActiveTab(normalizeSubTab(subTab));
+      const normalized = normalizeSubTab(subTab);
+      setActiveTab(normalized);
+      if (normalized === 'planner') {
+        setPlannerDeepLink({ targetId, nonce: navNonce });
+      } else {
+        setPlannerDeepLink({});
+      }
     }
     if (targetId) {
       setCreationFilter('all');
@@ -94,14 +122,18 @@ export function ArenaAndDarkAeonsView({
     }
   }, [subTab, targetId, navNonce]);
 
+  const targetIsPlanner =
+    activeTab === 'planner' || normalizeSubTab(subTab) === 'planner';
+
   useTargetHighlight(
     targetId,
     navNonce,
-    !subTab || activeTab === normalizeSubTab(subTab),
+    !targetIsPlanner && (!subTab || activeTab === normalizeSubTab(subTab)),
   );
 
   function handleSelectTab(next: ArenaTab) {
     setActiveTab(next);
+    setPlannerDeepLink({});
     setCreationFilter('all');
     setCreationQuery('');
   }
@@ -179,8 +211,8 @@ export function ArenaAndDarkAeonsView({
                 Monster Arena, 8 Dark Aeons &amp; Penance
               </h1>
               <p className="text-xs text-sky-100">
-                All 102 fiend captures across 13 regions, 35 Arena Creations, 8 Dark Aeon groups,
-                and the 12,000,000 HP Penance showdown
+                102 fiend captures across 13 regions, 35 Arena Creations, 8 Dark Aeon groups,
+                Penance, and the Sphere Grid Stat-Maxing &amp; Bribe Efficiency Planner
               </p>
             </div>
           </div>
@@ -608,6 +640,31 @@ export function ArenaAndDarkAeonsView({
               </div>
             </div>
           </article>
+        </div>
+      )}
+
+      {/* TAB 4: Stat-Maxing & Bribe Efficiency Planner */}
+      {activeTab === 'planner' && (
+        <div
+          id={`${tabBaseId}-panel-planner`}
+          role="tabpanel"
+          aria-labelledby={`${tabBaseId}-tab-planner`}
+        >
+          <Suspense
+            fallback={
+              <div role="status" className="ff10-window p-8 text-center text-sm text-ink-secondary">
+                Loading Sphere Grid Stat-Maxing &amp; Bribe Efficiency Planner...
+              </div>
+            }
+          >
+            <LazyStatMaxAndBribePanel
+              sphereGridMode={sphereGridMode}
+              onChangeSphereGridMode={onChangeSphereGridMode}
+              onNavigate={onNavigate}
+              targetId={plannerDeepLink.targetId}
+              navNonce={plannerDeepLink.nonce}
+            />
+          </Suspense>
         </div>
       )}
     </div>

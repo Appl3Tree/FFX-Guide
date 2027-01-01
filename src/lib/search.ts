@@ -308,6 +308,48 @@ function buildCoreSearchDocuments(): readonly SearchDocument[] {
     ),
   });
 
+  docs.push(
+    {
+      id: 'arena-stat-max-planner',
+      kind: 'arena',
+      view: 'arena',
+      subTab: 'planner',
+      title: 'Sphere Grid Stat-Maxing Planner (Standard vs. Expert)',
+      subtitle: 'Exact 775 vs. 720 editable nodes, Clear Sphere rules, 170 Agility, 85–230 Luck & 290 Luck+Evasion math',
+      badge: 'PLANNER',
+      targetId: 'stat-max-planner',
+      keywords: normalize(
+        'stat maxing planner sphere grid standard expert 860 805 775 720 clear sphere ultima buster 170 agility 85 114 205 230 luck 290 evasion break hp limit 9999 99999 armor penance',
+      ),
+    },
+    {
+      id: 'arena-bribe-planner',
+      kind: 'customize',
+      view: 'arena',
+      subTab: 'planner',
+      title: 'Bribe & Steal Efficiency Table (24 Key Items)',
+      subtitle: '10× budget + 1-Gil follow-up vs. 25× guaranteed costs, Gil-per-item & cheaper Monster Arena rewards',
+      badge: 'BRIBE',
+      targetId: 'bribe-planner',
+      keywords: normalize(
+        'bribe efficiency table gil per item 10x 15x 20x 25x 1 gil trick wings to discovery pendulum door to tomorrow underdog secret winning formula chocobo wing mega phoenix lv 4 key sphere teleport attribute dark matter',
+      ),
+    },
+    {
+      id: 'arena-kilika-gil-loop',
+      kind: 'arena',
+      view: 'arena',
+      subTab: 'planner',
+      title: 'Endgame Gil & Sphere Farming Loops (Kilika Armor, One-Eye, Kottos, Mimic)',
+      subtitle: 'Kilika Tetra Armor + Kottos SOS Regen (~6M Gil/hr), One-Eye Triple AP sales, and Don Tonberry AP',
+      badge: 'FARM LOOP',
+      targetId: 'arena-kilika-gil-loop',
+      keywords: normalize(
+        'gil farm kilika tetra armor kottos healing spring sos regen stamina tonic mana tonic one-eye triple ap mimic gillionaire don tonberry red spheres distiller',
+      ),
+    },
+  );
+
   for (const recipe of CUSTOMIZE_RECIPES) {
     docs.push({
       id: recipe.id,

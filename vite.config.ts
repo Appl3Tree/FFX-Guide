@@ -46,7 +46,8 @@ export default defineConfig(({ command, mode }) => {
               !dep.includes('firebase') &&
               !dep.includes('encyclopedia-bestiary') &&
               !dep.includes('encyclopedia-items') &&
-              !dep.includes('encyclopedia-reference'),
+              !dep.includes('encyclopedia-reference') &&
+              !dep.includes('stat-max-bribe-planner'),
           );
         },
       },
@@ -79,6 +80,9 @@ export default defineConfig(({ command, mode }) => {
               normalized.includes('/src/data/blitzballEncyclopedia.ts')
             ) {
               return 'encyclopedia-reference';
+            }
+            if (normalized.includes('/src/data/statMaxAndBribePlanner.ts')) {
+              return 'stat-max-bribe-planner';
             }
           },
         },

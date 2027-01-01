@@ -639,13 +639,29 @@ export function CodexAndShopsView({
                 />
               </div>
             </div>
-            <p className="rounded border border-sky-700/35 bg-sky-500/10 px-3 py-1.5 text-[11px] text-ink-secondary">
-              <strong className="text-ink">HD Remaster Bribe Formula:</strong>{' '}
-              <span className="font-mono text-aqua">25× Max HP</span> = 100% guaranteed
-              success (~±20% item quantity variance);{' '}
-              <span className="font-mono">20× Max HP</span> = 75% success (100% in original
-              JP PS2).
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-sky-700/35 bg-sky-500/10 px-3 py-1.5 text-[11px] text-ink-secondary">
+              <span>
+                <strong className="text-ink">HD Remaster Bribe Formula:</strong>{' '}
+                <span className="font-mono text-aqua">25× Max HP</span> = 100% guaranteed ·{' '}
+                <span className="font-mono">20×</span> = 75% (100% JP PS2) ·{' '}
+                <span className="font-mono">15×</span> = 50% ·{' '}
+                <span className="font-mono">10×</span> = 25% + repeat{' '}
+                <span className="font-mono">1 Gil</span> trick!
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigate({
+                    view: 'arena',
+                    subTab: 'planner',
+                    targetId: 'bribe-planner',
+                  })
+                }
+                className="ff10-btn shrink-0 px-2 py-0.5 text-[11px]"
+              >
+                Bribe Efficiency Table →
+              </button>
+            </div>
           </section>
 
           {bestiaryLoading && !bestiary && (

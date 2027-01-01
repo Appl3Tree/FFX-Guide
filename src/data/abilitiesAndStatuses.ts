@@ -516,7 +516,7 @@ export const SPHERE_GRID_ABILITIES: readonly SphereGridAbilityEntry[] = [
     power: 16,
     stdGrid: 'Tidus',
     edition: 'hd-nerfed',
-    effect: 'High-speed physical strike at Rank 2 recovery (nerfed in HD/Int from original PS2 12 MP / Rank 1).',
+    effect: 'High-speed physical strike at Rank 2 recovery (changed in HD/International from original PS2 12 MP / Rank 1).',
   },
 
   // =========================================================================
@@ -761,7 +761,7 @@ export const SPHERE_GRID_ABILITIES: readonly SphereGridAbilityEntry[] = [
     rank: 3,
     stdGrid: 'Rikku',
     edition: 'all',
-    effect: 'Pays Gil to dismiss a non-boss fiend for rare items (cumulative across failed attempts; HD Remaster: 25× Max HP = 100% guaranteed with ~±20% qty variance, 20× HP = 75% [100% JP PS2], 10× HP minimum).',
+    effect: 'Pays Gil to dismiss a non-boss fiend for rare items (cumulative across failed attempts; HD Remaster: 25× Max HP = 100% guaranteed with ~±20% quantity variance, 20× = 75% [100% on original 2001 JP PS2], 15× = 50%, 10× = 25% best Gil-per-item value; anything above 5× Max HP can succeed).',
   },
 
   // =========================================================================
@@ -1046,7 +1046,7 @@ export const SPHERE_GRID_ABILITIES: readonly SphereGridAbilityEntry[] = [
     edition: 'all',
     aeonTeachItem: 'Healing Spring',
     aeonTeachQty: 60,
-    effect: 'Restores HP on every combatant’s turn for 10 turns using floor(Ticks × MaxHP / 256) + 100.',
+    effect: 'Restores HP on every combatant’s turn for 10 turns (about 0.39% of Max HP per elapsed tick, plus 100 HP).',
   },
   {
     id: 'ab-holy',
@@ -1463,7 +1463,7 @@ export const AEON_UNIQUE_ABILITIES: readonly AeonUniqueAbilityEntry[] = [
     overdriveName: 'Delta Attack',
     overdriveRank: 5,
     koRecoveryBattles: 30,
-    effect: 'Launches 15 rapid stinger hits at one enemy, making it one of the highest single-target DPS moves in the game.',
+    effect: 'Launches 15 rapid stinger hits at one enemy, making it one of the strongest single-target attacks in the game.',
   },
 ];
 
@@ -1544,7 +1544,7 @@ export const STATUS_EFFECTS: readonly StatusEffectEntry[] = [
     id: 'st-regen',
     name: 'Regen',
     polarity: 'positive',
-    effect: 'Heals floor(Ticks × MaxHP / 256) + 100 on every combatant’s turn for 10 turns; coexists with Poison.',
+    effect: 'Heals about 0.39% of Max HP per elapsed tick plus 100 HP on every combatant’s turn for 10 turns; coexists with Poison.',
     cure: 'Expires after 10 turns, Dispel, or KO (Auto-Regen is permanent).',
   },
   {
@@ -2237,7 +2237,7 @@ export const CTB_TICK_TABLE: readonly CtbTickRow[] = [
 
 export const CTB_FORMULAS = {
   ctbCounter: 'Counter = TickSpeed × ActionRank × HasteMod (0.5 Haste, 1 Normal, 2 Slow).',
-  regenTick: 'RegenHeal = floor((ElapsedTicks × MaxHP) / 256) + 100 on every combatant’s turn.',
+  regenTick: 'Regen heals ~0.39% of Max HP per elapsed tick plus 100 HP on every combatant’s turn.',
   healingFormula: 'Healing = Power × ((Magic + Focus + Power) / 2).',
   magicDamageFormula: 'MagicDamage = Power × ((((Magic + Focus)^2) / 6) + Power) / 4.',
   apProgressionCap:
